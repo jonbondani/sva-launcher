@@ -978,6 +978,7 @@ public final class MainActivity extends Activity {
         sourcesButton.setVisibility(View.GONE);
         addTopIcon(systemShortcuts, "Partidos", R.drawable.ic_matches,
                 () -> startActivity(MatchesActivity.intent(this)));
+        addTopIcon(systemShortcuts, "Tienda", R.drawable.ic_store, this::openAppStore);
         addTopIcon(systemShortcuts, "Network", R.drawable.ic_network, this::openNetworkSettings);
         addTopIcon(systemShortcuts, "Reiniciar", R.drawable.ic_restart, this::confirmRestart);
         addTopIcon(systemShortcuts, "Android Settings", R.drawable.ic_android_settings, this::openAndroidSettings);
@@ -4153,6 +4154,20 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             } catch (Exception ignored) { }
         }
         Tr.toast(this, "No se pudieron abrir los ajustes del dispositivo.", Toast.LENGTH_LONG).show();
+    }
+
+    /** The app store: Amazon Appstore on Fire TV, Google Play elsewhere. */
+    private void openAppStore() {
+        for (String pkg : AppStore.PACKAGES) {
+            Intent launch = MatchRepository.launchIntent(this, pkg);
+            if (launch == null) continue;
+            try { startActivity(launch); return; } catch (Exception tryNext) { }
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(AppStore.AMAZON_SEARCH)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception none) {
+            Tr.toast(this, "No hay tienda de apps en este dispositivo.", Toast.LENGTH_LONG).show();
+        }
     }
 
     private void openNetworkSettings() {

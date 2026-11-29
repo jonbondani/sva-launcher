@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- A shopping bag: the app store. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,15h28l-2.2,25.2a3,3 0,0 1,-3 2.8H15.2a3,3 0,0 1,-3 -2.8ZM14.3,19l1.9,20h15.6l1.9,-20Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17,17v-4a7,7 0,0 1,14 0v4h-3.4v-4a3.6,3.6 0,0 0,-7.2 0v4Z" />
+</vector>
