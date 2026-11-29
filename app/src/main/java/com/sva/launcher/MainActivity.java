@@ -4171,6 +4171,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
     }
 
     private void openNetworkSettings() {
+        LauncherOverrideService.allowStockHomeBriefly();
         Intent intent = new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS);
         try { startActivity(intent); }
         catch (Exception ignored) {
@@ -4185,9 +4186,10 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
     }
 
     private void openAndroidSettings() {
-        // Fire OS 8 (Android 11): Amazon's Settings grid. Fire OS 7 keeps what already worked there.
-        boolean fireOs8 = android.os.Build.VERSION.SDK_INT >= 30 && isPackageInstalled(LauncherOverrideService.AMAZON_LAUNCHER);
-        for (Intent intent : FireSettings.candidates(fireOs8)) {
+        // Fire TV (any Fire OS): Amazon's Settings grid first; see FireSettings.
+        boolean fireTv = isPackageInstalled(LauncherOverrideService.AMAZON_LAUNCHER);
+        LauncherOverrideService.allowStockHomeBriefly();
+        for (Intent intent : FireSettings.candidates(fireTv)) {
             try { startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return; }
             catch (Exception tryNext) { }
         }

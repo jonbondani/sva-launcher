@@ -18,13 +18,20 @@ final class FireSettings {
 
     private FireSettings() { }
 
-    static List<Intent> candidates(boolean fireOs8) {
+    /**
+     * On any Fire TV ({@code fireTv}: Amazon's launcher is installed) the Settings grid itself,
+     * MainSettingsActivity, comes first. On a Fire TV Stick 4K Max (Fire OS 7.7) the standard
+     * Settings action resolves to SettingsActivity, which opens Amazon's home on its Settings tab:
+     * Sva's Home override took that for the Home button and bounced straight back, so nothing
+     * seemed to open.
+     */
+    static List<Intent> candidates(boolean fireTv) {
         List<Intent> out = new ArrayList<>();
-        if (fireOs8) {
-            out.add(new Intent(MAIN_SETTINGS_ACTION));
+        if (fireTv) {
             out.add(new Intent(Intent.ACTION_MAIN).setComponent(new ComponentName(
                     LauncherOverrideService.AMAZON_LAUNCHER,
                     LauncherOverrideService.AMAZON_LAUNCHER + ".ui.MainSettingsActivity")));
+            out.add(new Intent(MAIN_SETTINGS_ACTION));
         }
         out.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
         out.add(new Intent(Intent.ACTION_MAIN).addCategory("android.intent.category.LEANBACK_SETTINGS"));

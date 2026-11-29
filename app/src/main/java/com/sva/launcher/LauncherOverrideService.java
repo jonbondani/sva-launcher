@@ -110,6 +110,20 @@ public final class LauncherOverrideService extends AccessibilityService {
         super.onDestroy();
     }
 
+    /** Window after Sva opens Amazon's own screens during which Amazon's home is not bounced. */
+    static final long ALLOW_STOCK_HOME_MS = 3_000L;
+    private static volatile long allowStockHomeUntil;
+
+    /** Sva is about to open Amazon Settings (or similar): let Amazon's home show for a moment. */
+    static void allowStockHomeBriefly() {
+        allowStockHomeUntil = SystemClock.uptimeMillis() + ALLOW_STOCK_HOME_MS;
+    }
+
+    /** Pure: is Amazon's home allowed on screen at {@code now}? */
+    static boolean stockHomeAllowed(long now, long until) {
+        return until > 0 && now <= until;
+    }
+
     /** True while the system has the override bound in this process. */
     static boolean isConnected() { return running != null; }
 
@@ -156,6 +170,12 @@ public final class LauncherOverrideService extends AccessibilityService {
             return;
         }
 
+        if (stockHomeAllowed(SystemClock.uptimeMillis(), allowStockHomeUntil)) {
+            // Sva itself just opened Amazon's Settings, which on Fire OS 7 pass through Amazon's
+            // home on the way in: that is not the Home button, so stay out of the way.
+            uncover();
+            return;
+        }
         if (CrashWatch.tooManyCrashes(this)) {
             // Sva keeps crashing: leave the TV's own home screen alone for now. Only a pause: once
             // the crashes are older than the window, Home opens Sva again (switching the override

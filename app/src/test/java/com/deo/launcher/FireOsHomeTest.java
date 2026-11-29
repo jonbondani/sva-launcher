@@ -53,4 +53,12 @@ public final class FireOsHomeTest {
         org.junit.Assert.assertFalse(LauncherOverrideService.catchUpAtConnect(
                 LauncherOverrideService.BOOT_CATCH_UP_MS + 1, false, false));
     }
+
+    @Test public void amazonHomeIsLeftAloneJustAfterSvaOpensSettings() {
+        org.junit.Assert.assertTrue(LauncherOverrideService.stockHomeAllowed(1_000L, 3_000L));
+        org.junit.Assert.assertTrue(LauncherOverrideService.stockHomeAllowed(3_000L, 3_000L));
+        org.junit.Assert.assertFalse(LauncherOverrideService.stockHomeAllowed(3_001L, 3_000L));
+        org.junit.Assert.assertFalse(LauncherOverrideService.stockHomeAllowed(1_000L, 0L));
+    }
+
 }
