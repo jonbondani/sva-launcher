@@ -978,7 +978,6 @@ public final class MainActivity extends Activity {
         sourcesButton.setVisibility(View.GONE);
         addTopIcon(systemShortcuts, "Partidos", R.drawable.ic_matches,
                 () -> startActivity(MatchesActivity.intent(this)));
-        addTopIcon(systemShortcuts, "Tienda", R.drawable.ic_store, this::openAppStore);
         addTopIcon(systemShortcuts, "Network", R.drawable.ic_network, this::openNetworkSettings);
         addTopIcon(systemShortcuts, "Reiniciar", R.drawable.ic_restart, this::confirmRestart);
         addTopIcon(systemShortcuts, "Android Settings", R.drawable.ic_android_settings, this::openAndroidSettings);
@@ -6758,6 +6757,9 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         }
 
         private void renderAppSettings(LinearLayout page) {
+            // Installing is part of managing apps: the store opens from here (and from the "+"
+            // at the end of the Home row, which leads here). New apps then appear on their own.
+            addFormButton(page, "Instalar más apps (Tienda)", v -> openAppStore());
             renderStremioAccount(page);
             addFormHint(page, "Elige las apps del inicio y su orden con las flechas. En el inicio también puedes mantener OK sobre una app para moverla.");
             if (!TvInputs.list(MainActivity.this).isEmpty()) {
