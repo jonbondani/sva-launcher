@@ -1,0 +1,2 @@
+uptime: 64.78  top:     mResumedActivity: ActivityRecord{a88373 u0 com.sva.launcher/.MainActivity t10}
+CATCH_UP_OK

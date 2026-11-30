@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{1710914 u0 com.sva.launcher/.MainActivity t11}

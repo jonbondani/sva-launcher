@@ -1,0 +1,133 @@
+category tab: text="Undefined  ·  53" resource-id="" 
+Total frames rendered: 715
+Janky frames: 712 (99.58%)
+50th percentile: 109ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 300ms
+50th gpu percentile: 12ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+pid before: 4211  after: 4211
+    mResumedActivity: ActivityRecord{95043b0 u0 com.sva.launcher/.MainActivity t17}
+11-30 19:35:07.809  4345  4345 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:07.827  4345  4345 I AndroidRuntime: Using default boot image
+11-30 19:35:07.827  4345  4345 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:07.987  4345  4345 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:08.155  4345  4345 D AndroidRuntime: Shutting down VM
+11-30 19:35:09.704  4358  4358 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:09.706  4358  4358 I AndroidRuntime: Using default boot image
+11-30 19:35:09.706  4358  4358 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:09.760  4358  4358 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:09.763  4358  4358 D AndroidRuntime: Shutting down VM
+11-30 19:35:11.218  4371  4371 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:11.219  4371  4371 I AndroidRuntime: Using default boot image
+11-30 19:35:11.219  4371  4371 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:11.270  4371  4371 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:11.277  4371  4371 D AndroidRuntime: Shutting down VM
+11-30 19:35:12.933  4387  4387 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:12.934  4387  4387 I AndroidRuntime: Using default boot image
+11-30 19:35:12.934  4387  4387 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:12.986  4387  4387 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:12.992  4387  4387 D AndroidRuntime: Shutting down VM
+11-30 19:35:17.447  4402  4402 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:17.449  4402  4402 I AndroidRuntime: Using default boot image
+11-30 19:35:17.449  4402  4402 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:17.502  4402  4402 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:17.506  4402  4402 D AndroidRuntime: Shutting down VM
+11-30 19:35:19.480  4415  4415 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:19.481  4415  4415 I AndroidRuntime: Using default boot image
+11-30 19:35:19.481  4415  4415 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:19.541  4415  4415 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 19:35:20.599  4415  4415 D AndroidRuntime: Shutting down VM
+11-30 19:35:21.062  4438  4438 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:21.064  4438  4438 I AndroidRuntime: Using default boot image
+11-30 19:35:21.064  4438  4438 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:21.114  4438  4438 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:21.119  4438  4438 D AndroidRuntime: Shutting down VM
+11-30 19:35:22.618  4452  4452 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:22.619  4452  4452 I AndroidRuntime: Using default boot image
+11-30 19:35:22.619  4452  4452 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:22.674  4452  4452 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 19:35:23.702  4452  4452 D AndroidRuntime: Shutting down VM
+11-30 19:35:24.165  4470  4470 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:24.166  4470  4470 I AndroidRuntime: Using default boot image
+11-30 19:35:24.166  4470  4470 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:24.217  4470  4470 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:24.223  4470  4470 D AndroidRuntime: Shutting down VM
+11-30 19:35:25.735  4483  4483 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:25.737  4483  4483 I AndroidRuntime: Using default boot image
+11-30 19:35:25.737  4483  4483 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:25.788  4483  4483 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 19:35:26.828  4483  4483 D AndroidRuntime: Shutting down VM
+11-30 19:35:27.291  4501  4501 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:27.292  4501  4501 I AndroidRuntime: Using default boot image
+11-30 19:35:27.292  4501  4501 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:27.343  4501  4501 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:27.347  4501  4501 D AndroidRuntime: Shutting down VM
+11-30 19:35:28.818  4514  4514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:28.819  4514  4514 I AndroidRuntime: Using default boot image
+11-30 19:35:28.819  4514  4514 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:28.871  4514  4514 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 19:35:29.901  4514  4514 D AndroidRuntime: Shutting down VM
+11-30 19:35:30.365  4533  4533 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:30.366  4533  4533 I AndroidRuntime: Using default boot image
+11-30 19:35:30.366  4533  4533 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:30.418  4533  4533 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:30.423  4533  4533 D AndroidRuntime: Shutting down VM
+11-30 19:35:32.018  4547  4547 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:32.019  4547  4547 I AndroidRuntime: Using default boot image
+11-30 19:35:32.019  4547  4547 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:32.071  4547  4547 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 19:35:33.098  4547  4547 D AndroidRuntime: Shutting down VM
+11-30 19:35:33.561  4566  4566 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:33.563  4566  4566 I AndroidRuntime: Using default boot image
+11-30 19:35:33.563  4566  4566 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:33.613  4566  4566 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-30 19:35:33.617  4566  4566 D AndroidRuntime: Shutting down VM
+11-30 19:35:35.238  4579  4579 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-30 19:35:35.240  4579  4579 I AndroidRuntime: Using default boot image
+11-30 19:35:35.240  4579  4579 I AndroidRuntime: Leaving lock profiling enabled
+11-30 19:35:35.294  4579  4579 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+11-30 19:35:36.320  4579  4579 D AndroidRuntime: Shutting down VM
+Applications Memory Usage (in Kilobytes):
+Uptime: 558528 Realtime: 558528
+
+** MEMINFO in pid 4211 [com.sva.launcher] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    41694    41624        0        0    44112    58832    43667    10593
+  Dalvik Heap    12985    12856        0        0    16912    16246     8123     8123
+ Dalvik Other     3235     1308        0        0     5684                           
+        Stack      988      988        0        0     1004                           
+       Ashmem        2        0        0        0       16                           
+    Other dev      264        0      264        0      476                           
+     .so mmap     3957      208      256        0    44840                           
+    .jar mmap     2713        0       96        0    29724                           
+    .apk mmap      905        0        4        0    24124                           
+    .ttf mmap      147        0       60        0      392                           
+    .dex mmap     6870        4     6852        0     6968                           
+    .oat mmap       80        0        0        0     2456                           
+    .art mmap     8066     7648        8        0    19996                           
+   Other mmap      403       36      128        0     2936                           
+      Unknown      385      368        0        0      832                           
+        TOTAL    82694    65040     7668        0    82694    75078    51790    18716
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    20512                          36908
+         Native Heap:    41624                          44112
+                Code:     7480                         112416
+               Stack:      988                           1004
+            Graphics:        0                              0
+       Private Other:     2104
+              System:     9986
+             Unknown:                                    6032
+ 
+           TOTAL PSS:    82694            TOTAL RSS:   200472      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:      500         ViewRootImpl:        1
