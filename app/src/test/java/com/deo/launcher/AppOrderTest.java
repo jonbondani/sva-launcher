@@ -38,4 +38,17 @@ public final class AppOrderTest {
         assertEquals(ROW, AppOrder.withPinned(ROW, Arrays.asList()));
         assertEquals(ROW, AppOrder.withPinned(ROW, ROW));
     }
+
+    @Test public void pinnedAppsAreAddedOnceThenTheViewerDecides() {
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        // First time: Movistar+ and DAZN go to the front.
+        assertEquals(Arrays.asList("movistar", "dazn", "netflix"),
+                AppOrder.withNewPinned(Arrays.asList("netflix"), Arrays.asList("movistar", "dazn"), seen));
+        // The viewer removed DAZN and moved Movistar+ last: it stays that way.
+        assertEquals(Arrays.asList("netflix", "movistar"),
+                AppOrder.withNewPinned(Arrays.asList("netflix", "movistar"), Arrays.asList("movistar", "dazn"), seen));
+        // A newly installed pinned app (Disney+) is still added once.
+        assertEquals(Arrays.asList("disney", "netflix", "movistar"),
+                AppOrder.withNewPinned(Arrays.asList("netflix", "movistar"), Arrays.asList("movistar", "dazn", "disney"), seen));
+    }
 }

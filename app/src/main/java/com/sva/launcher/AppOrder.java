@@ -34,4 +34,16 @@ final class AppOrder {
         }
         return out;
     }
+
+    /**
+     * Pinned apps (Movistar+, DAZN, Disney+...) are added once, the first time they are seen
+     * installed; after that the viewer's choice rules, so removing or moving one sticks.
+     * {@code seen} gets the newly added ones.
+     */
+    static List<String> withNewPinned(List<String> order, List<String> pinned, java.util.Set<String> seen) {
+        List<String> fresh = new ArrayList<>();
+        for (String pkg : pinned) if (!seen.contains(pkg)) fresh.add(pkg);
+        seen.addAll(fresh);
+        return withPinned(order, fresh);
+    }
 }

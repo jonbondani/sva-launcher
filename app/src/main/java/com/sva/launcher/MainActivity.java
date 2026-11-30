@@ -4428,9 +4428,19 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         String raw = preferences.getString("selectedApps", "");
         ArrayList<String> selected = new ArrayList<>();
         if (!raw.isEmpty()) for (String pkg : raw.split("\\n")) if (findApp(available, pkg) != null && !selected.contains(pkg)) selected.add(pkg);
-        // Movistar+, Disney+, DAZN and Prime Video are always on Home when installed.
-        return new ArrayList<>(AppOrder.withPinned(selected, defaultApps(available)));
+        // Movistar+, DAZN, Disney+, Prime Video... go on Home the first time they are installed;
+        // after that, removing or moving one is respected (they used to be put back every time).
+        java.util.Set<String> seen = new java.util.HashSet<>(preferences.getStringSet(PINNED_SEEN, Collections.emptySet()));
+        int before = seen.size();
+        List<String> result = AppOrder.withNewPinned(selected, defaultApps(available), seen);
+        if (seen.size() != before) {
+            preferences.edit().putStringSet(PINNED_SEEN, seen).putBoolean("customApps", true)
+                    .putString("selectedApps", String.join("\n", result)).apply();
+        }
+        return new ArrayList<>(result);
     }
+
+    private static final String PINNED_SEEN = "pinnedAppsSeen";
 
     private AppEntry findApp(List<AppEntry> all, String pkg) {
         for (AppEntry entry : all) if (entry.packageName.equals(pkg)) return entry;
@@ -6704,16 +6714,19 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
          * One row on the Apps page: the e-mail and password live in their own window. Inline, they
          * took the whole height of a 1080p Fire TV (960x540 dp) and left the app list with none.
          */
-        private void renderStremioAccount(LinearLayout page) {
+        private Button stremioAccountButton() {
             if (Stremio.signedIn(preferences)) {
-                addFormButton(page, "Stremio: " + preferences.getString(Stremio.PREF_EMAIL, "") + " · cerrar sesión", v -> {
+                Button out = settingsButton("Stremio: cerrar sesión");
+                out.setOnClickListener(v -> {
                     Stremio.signOut(preferences);
                     renderWatching(new ArrayList<>());
                     renderSection();
                 });
-                return;
+                return out;
             }
-            addFormButton(page, "Conectar Stremio (Estoy viendo en el inicio)", v -> showStremioSignIn());
+            Button in = settingsButton("Conectar Stremio");
+            in.setOnClickListener(v -> showStremioSignIn());
+            return in;
         }
 
         private void showStremioSignIn() {
@@ -6759,9 +6772,23 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         private void renderAppSettings(LinearLayout page) {
             // Installing is part of managing apps: the store opens from here (and from the "+"
             // at the end of the Home row, which leads here). New apps then appear on their own.
-            addFormButton(page, "Instalar más apps (Tienda)", v -> openAppStore());
-            renderStremioAccount(page);
-            addFormHint(page, "Elige las apps del inicio y su orden con las flechas. En el inicio también puedes mantener OK sobre una app para moverla.");
+            // One compact row for the store and Stremio, so the app list gets the height
+            // (at 960x540 dp, a Fire TV Stick, stacked buttons left room for a single app).
+            LinearLayout actions = new LinearLayout(MainActivity.this);
+            actions.setOrientation(LinearLayout.HORIZONTAL);
+            Button store = settingsButton("Instalar apps (Tienda)");
+            store.setOnClickListener(v -> openAppStore());
+            store.setMinHeight(dp(44));
+            actions.addView(store, new LinearLayout.LayoutParams(0, dp(44), 1));
+            Button stremio = stremioAccountButton();
+            stremio.setMinHeight(dp(44));
+            LinearLayout.LayoutParams stremioParams = new LinearLayout.LayoutParams(0, dp(44), 1);
+            stremioParams.leftMargin = dp(10);
+            actions.addView(stremio, stremioParams);
+            LinearLayout.LayoutParams actionsParams = new LinearLayout.LayoutParams(-1, -2);
+            actionsParams.setMargins(0, dp(2), 0, dp(4));
+            page.addView(actions, actionsParams);
+            addFormHint(page, "OK pone o quita la app de Inicio · ↑ ↓ cambian su orden.");
             if (!TvInputs.list(MainActivity.this).isEmpty()) {
                 addChoice(page, "Entradas de la tele en el inicio", new String[]{"Mostrar", "Ocultar"},
                         preferences.getBoolean("showTvInputs", true) ? 0 : 1, index -> {
@@ -6778,7 +6805,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             appList.setAdapter(appAdapter);
             LinearLayout.LayoutParams listParams = new LinearLayout.LayoutParams(-1, 0, 1);
             page.addView(appList, listParams);
-            appList.setMinimumHeight(dp(220));
+            appList.setMinimumHeight(dp(160));
             if (availableApps != null) appAdapter.setApps(availableApps);
             else if (!loadingApps) {
                 loadingApps = true;
@@ -6827,8 +6854,8 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                 row.setPadding(dp(18), dp(4), dp(18), dp(4));
                 row.setFocusable(true); row.setClickable(true);
                 row.setBackground(SettingsUi.states(MainActivity.this, false));
-                RecyclerView.LayoutParams params = new RecyclerView.LayoutParams(-1, dp(70));
-                params.setMargins(0, 0, 0, dp(7));
+                RecyclerView.LayoutParams params = new RecyclerView.LayoutParams(-1, dp(50));
+                params.setMargins(0, 0, 0, dp(4));
                 row.setLayoutParams(params);
                 LinearLayout text = new LinearLayout(MainActivity.this);
                 text.setOrientation(LinearLayout.VERTICAL);
@@ -6938,13 +6965,19 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                 Button toggle = settingsButton("");
                 toggle.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 toggle.setPadding(dp(18), 0, dp(12), 0);
-                row.addView(toggle, new LinearLayout.LayoutParams(0, dp(60), 1));
+                toggle.setMinHeight(0);
+                toggle.setMinimumHeight(0);
+                row.addView(toggle, new LinearLayout.LayoutParams(0, dp(46), 1));
                 Button up = settingsButton("↑");
-                LinearLayout.LayoutParams upParams = new LinearLayout.LayoutParams(dp(56), dp(60));
+                up.setMinHeight(0);
+                up.setMinimumHeight(0);
+                LinearLayout.LayoutParams upParams = new LinearLayout.LayoutParams(dp(50), dp(46));
                 upParams.setMargins(dp(8), 0, 0, 0);
                 row.addView(up, upParams);
                 Button down = settingsButton("↓");
-                LinearLayout.LayoutParams downParams = new LinearLayout.LayoutParams(dp(56), dp(60));
+                down.setMinHeight(0);
+                down.setMinimumHeight(0);
+                LinearLayout.LayoutParams downParams = new LinearLayout.LayoutParams(dp(50), dp(46));
                 downParams.setMargins(dp(8), 0, 0, 0);
                 row.addView(down, downParams);
                 return new Holder(row, toggle, up, down);

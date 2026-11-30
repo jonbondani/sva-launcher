@@ -240,7 +240,13 @@ key KEYCODE_DPAD_RIGHT 1.5; shot 18c-apps-list-focus
 key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_DOWN 1; shot 18d-apps-list-down
 adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
 adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep 'focused="true"' | grep -o 'text="[^"]*"\|class="[^"]*"' | head -4 > "$OUT/settings-apps.txt"
-key KEYCODE_BACK 1.5; key KEYCODE_BACK 1.5
+# Take the focused app off Home with OK, then check Home without it and the saved choice.
+before=$(adb shell run-as com.sva.launcher cat shared_prefs/launcher.xml 2>/dev/null | grep -o '<string name="selectedApps">[^<]*' | tr '\n' ' ')
+key KEYCODE_DPAD_CENTER 2; shot 18e-apps-toggled
+after=$(adb shell run-as com.sva.launcher cat shared_prefs/launcher.xml 2>/dev/null | grep -o '<string name="selectedApps">[^<]*' | tr '\n' ' ')
+{ echo "before: $before"; echo "after:  $after"; } >> "$OUT/settings-apps.txt"
+[ "$before" != "$after" ] && echo "TOGGLE_SAVED" >> "$OUT/settings-apps.txt" || echo "TOGGLE_NOT_SAVED" >> "$OUT/settings-apps.txt"
+key KEYCODE_BACK 1.5; key KEYCODE_BACK 1.5; sleep 2; shot 18f-home-after-toggle
 adb shell wm density reset
 # Home override self-repair (HomeRepair). Fire OS drops the accessibility service on an update;
 # stock Android does not, so the drop is simulated with the process dead, then Sva is reinstalled.
