@@ -42,11 +42,24 @@ final class SettingsUi {
         return states(c, selected, true);
     }
     private static Drawable states(Context c, boolean selected, boolean navigation) {
+        // Focus is filled with a tint of the theme accent, not only outlined: a thin accent border
+        // on the near-background raised surface disappeared with the winter blue and Christmas red.
+        int focusFill = blend(raised(c), LiquidTheme.accent(c), LiquidTheme.isLight(c) ? 0.22f : 0.30f);
         StateListDrawable d = new StateListDrawable();
-        d.addState(new int[]{android.R.attr.state_focused}, shape(c, raised(c), LiquidTheme.accent(c), 2, 12));
-        d.addState(new int[]{android.R.attr.state_pressed}, shape(c, raised(c), LiquidTheme.accent(c), 2, 12));
-        d.addState(new int[]{}, shape(c, selected ? raised(c) : navigation ? Color.TRANSPARENT : surface(c), Color.TRANSPARENT, 0, 12));
+        d.addState(new int[]{android.R.attr.state_focused}, shape(c, focusFill, LiquidTheme.accent(c), 3, 12));
+        d.addState(new int[]{android.R.attr.state_pressed}, shape(c, focusFill, LiquidTheme.accent(c), 3, 12));
+        int selectedFill = blend(raised(c), LiquidTheme.accent(c), LiquidTheme.isLight(c) ? 0.12f : 0.18f);
+        d.addState(new int[]{}, shape(c, selected ? selectedFill : navigation ? Color.TRANSPARENT : surface(c), Color.TRANSPARENT, 0, 12));
         return d;
+    }
+
+    /** Mixes {@code over} into {@code base} by {@code amount} (0..1), keeping it opaque. */
+    static int blend(int base, int over, float amount) {
+        float keep = 1f - amount;
+        return Color.rgb(
+                Math.round(Color.red(base) * keep + Color.red(over) * amount),
+                Math.round(Color.green(base) * keep + Color.green(over) * amount),
+                Math.round(Color.blue(base) * keep + Color.blue(over) * amount));
     }
     static TextView text(Context c, String value, int size, boolean secondary) {
         TextView t = new TextView(c); t.setText(value); t.setTextSize(size);

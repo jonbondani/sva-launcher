@@ -240,58 +240,91 @@ def autumn(rng):
 
 
 def christmas(rng):
-    img = gradient([(0, "#06122e"), (.4, "#13285a"), (.7, "#2c4a85"), (1, "#5a76ad")])
-    stars(img, rng, 520, .6, 1.0)
-    glow(img, W * .5, H * .12, 70, "#fff6d0", .9)
-    paint_layer(img, ridge(rng, .52, .12), "#5f7bb0", .1, snow=(H * .47, "#e8f0ff"))
-    fog(img, .58, .04, "#a7bce6", .25)
-    paint_layer(img, ridge(rng, .63, .06, freq=3), "#9fb5df", .05, snow=(H * .64, "#eef4ff"))
+    # A cosy living-room night: deep warm green-to-plum, a decorated tree, gifts, and warm bokeh.
+    # The lower sixth stays dark so Home's dock and pills read over it.
+    img = gradient([(0, "#0b1f22"), (.35, "#123028"), (.62, "#2a2338"), (.82, "#3a2130"), (1, "#140c18")])
+    glow(img, W * .5, H * .34, 520, "#5a8a5f", .22)
+    glow(img, W * .78, H * .7, 360, "#b5612f", .18)
+    stars(img, rng, 120, .4, .5)
     im = to_image(img).convert("RGBA")
-    # A four-point star.
 
-    def star(d, _):
-        cx, cy, r = W * .5, H * .12, 26
-        d.polygon([(cx, cy - r), (cx + r * .22, cy - r * .22), (cx + r, cy), (cx + r * .22, cy + r * .22),
-                   (cx, cy + r), (cx - r * .22, cy + r * .22), (cx - r, cy), (cx - r * .22, cy - r * .22)],
-                  fill="#fff8dc")
+    bulbs = ["#ff5a52", "#ffd45a", "#8ad8ff", "#8bff9a", "#ffb0e6", "#ffd9a0"]
+    lights = []   # (x, y, colour) for the tree baubles, drawn with a halo
 
-    overlay(im, star)
-    bulbs = ["#ff4d4d", "#ffd84d", "#4dd2ff", "#7dff7a", "#ff9de2"]
-    spots = []
+    def tree(d, _):
+        cx, base = W * .5, H * .9
+        th = H * .62
+        # Trunk.
+        d.rectangle([cx - th * .035, base, cx + th * .035, base + H * .03], fill="#4a2f1b")
+        # Four green tiers, each a touch snow-capped.
+        tiers = 5
+        for i in range(tiers):
+            t0 = base - th * (i / tiers)
+            wid = th * .42 * (1 - i / tiers * .72)
+            top = t0 - th * .34
+            d.polygon([(cx - wid, t0), (cx + wid, t0), (cx, top)], fill="#14492f")
+            d.polygon([(cx - wid, t0), (cx + wid, t0), (cx, t0 - th * .05)], fill="#0f3a26")
+            d.polygon([(cx - wid * .5, t0 - th * .12), (cx, top), (cx + wid * .42, t0 - th * .14)], fill="#1c5c3a")
+        # Baubles spread over the tree body.
+        for _ in range(46):
+            t = rng.uniform(.06, .95)
+            y = base - th * t
+            spread = th * .40 * (1 - t) ** 1.05
+            x = cx + rng.uniform(-spread, spread)
+            lights.append((x, y, bulbs[rng.integers(0, len(bulbs))]))
 
-    def forest(d, _):
-        for x in range(-30, W + 60, 54):
-            h = rng.uniform(130, 220)
-            gx = x + rng.uniform(-14, 14)
-            gy = H * .82 + rng.uniform(-10, 8)
-            pine(d, gx, gy, h, "#123b2c")
-            # Snow on the tiers.
-            for i in range(4):
-                t0 = gy - h * (i / 4) * .85
-                wid = h * .32 * (1 - i / 4 * .7)
-                d.polygon([(gx - wid * .7, t0 - h * .14), (gx, t0 - h * .42), (gx + wid * .5, t0 - h * .2)],
-                          fill="#e8f2ff")
-            for _ in range(7):
-                spots.append((gx + rng.uniform(-h * .22, h * .22), gy - rng.uniform(h * .1, h * .8),
-                              bulbs[rng.integers(0, len(bulbs))]))
-        d.rectangle([0, H * .85, W, H], fill="#e4eefc")
+    overlay(im, tree)
 
-    overlay(im, forest)
+    def gifts(d, _):
+        base = H * .9
+        boxes = [(-.20, 70, 56, "#c6303a", "#ffd45a"), (-.02, 92, 70, "#2f6db0", "#eef4ff"),
+                 (.17, 64, 52, "#2e8b57", "#ffd45a"), (.30, 80, 60, "#b23a86", "#ffe08a")]
+        for off, w, h, body, ribbon in boxes:
+            x = W * .5 + off * W
+            d.rectangle([x - w / 2, base - h, x + w / 2, base], fill=body)
+            d.rectangle([x - w * .08, base - h, x + w * .08, base], fill=ribbon)
+            d.rectangle([x - w / 2, base - h * .62, x + w / 2, base - h * .46], fill=ribbon)
+
+    overlay(im, gifts)
 
     def halo(d, _):
-        for x, y, c in spots:
-            d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=c + "88")
+        for x, y, c in lights:
+            d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=c + "77")
+        # Warm bokeh floating in the room.
+        for _ in range(60):
+            x, y = rng.uniform(0, W), rng.uniform(H * .1, H * .8)
+            r = rng.uniform(6, 18)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 210, 140, int(rng.uniform(16, 40))))
 
-    overlay(im, halo, blur=6)
+    overlay(im, halo, blur=7)
 
-    def bulbs_layer(d, _):
-        for x, y, c in spots:
-            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=c)
-        for _ in range(240):
-            x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(1.5, 3.8)
-            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(rng.uniform(140, 230))))
+    def topper_and_bulbs(d, _):
+        cx, top = W * .5, H * .9 - H * .62 - H * .34 * .0
+        ty = H * .9 - H * .62 * (4 / 5) - H * .34   # tip of the top tier
+        # A glowing star on top.
+        r = 30
+        pts = []
+        import math as _m
+        for k in range(10):
+            ang = _m.pi / 2 + k * _m.pi / 5
+            rr = r if k % 2 == 0 else r * .42
+            pts.append((cx + _m.cos(ang) * rr, ty - _m.sin(ang) * rr))
+        d.polygon(pts, fill="#fff2c0")
+        for x, y, c in lights:
+            d.ellipse([x - 3.2, y - 3.2, x + 3.2, y + 3.2], fill=c)
+        # A few snowflakes.
+        for _ in range(90):
+            x, y, rr = rng.uniform(0, W), rng.uniform(0, H * .85), rng.uniform(1.2, 2.8)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(255, 255, 255, int(rng.uniform(120, 200))))
 
-    overlay(im, bulbs_layer)
+    overlay(im, topper_and_bulbs)
+    # Keep the very bottom dark for the dock.
+    band = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    bd = ImageDraw.Draw(band)
+    for k in range(int(H * .16)):
+        a = int(150 * (k / (H * .16)))
+        bd.line([(0, int(H * .84) + k), (W, int(H * .84) + k)], fill=(10, 8, 16, a))
+    im.alpha_composite(band)
     return im
 
 
