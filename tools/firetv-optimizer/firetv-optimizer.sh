@@ -1030,7 +1030,7 @@ cmd_instalar() {
     # Sin archivo: descarga la versión publicada en GitHub (estable o de pruebas).
     command -v curl >/dev/null 2>&1 || die "Falta curl para descargar Sva."
     mkdir -p "$BASE_DIR"; apk="$BASE_DIR/$apk"
-    info "Descargando $what…"
+    info "Descargando ${what}…"
     curl -fL --progress-bar -o "$apk.part" "$url" || { rm -f "$apk.part"; die "No se pudo descargar $url"; }
     mv -f "$apk.part" "$apk"
   fi
