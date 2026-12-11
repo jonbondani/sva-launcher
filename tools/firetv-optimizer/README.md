@@ -124,6 +124,18 @@ Cuando termines, **desactiva la Depuración ADB** en la tele. Mientras está act
 
 ## Sva desde el ordenador
 
+### Instalar o actualizar Sva
+
+```bash
+./firetv-optimizer.sh -d <IP> instalar pruebas   # la última versión de pruebas (firetv-test)
+./firetv-optimizer.sh -d <IP> instalar           # la última versión estable (firetv-latest)
+./firetv-optimizer.sh -d <IP> instalar sva.apk   # un APK concreto
+```
+
+Descarga el APK de las releases de GitHub, lo instala, repone el botón Home y comprueba que Fire OS lo ha enganchado. Si tras la actualización no lo ha hecho (pasa a veces en Fire OS 7), reinicia el aparato él solo; `FIRETV_NO_REBOOT=1` lo evita.
+
+### Enlaces y tema
+
 Para no escribir enlaces largos con el mando. Los enlaces van directos a la tele (no se guardan en el ordenador ni en ningún repositorio) y la lista y el calendario se confirman en pantalla con «Guardar».
 
 ```bash

@@ -13,7 +13,7 @@
 # =============================================================================
 set -u
 
-VERSION="1.12.1"
+VERSION="1.13.0"
 BASE_DIR="${FTVO_HOME:-$HOME/firetv-optimizer}"
 BACKUP_DIR="$BASE_DIR/copias"
 ADB="${ADB:-adb}"
@@ -1012,7 +1012,8 @@ cmd_reiniciar() {
 # --------------------------------------------------------------------------
 SVA_PKG="com.sva.launcher"
 SVA_SERVICE="com.sva.launcher/com.sva.launcher.LauncherOverrideService"
-SVA_APK_URL="https://github.com/jonbondani/sva-launcher/releases/download/firetv-latest/sva-firetv.apk"
+SVA_APK_URL="${SVA_APK_URL:-https://github.com/jonbondani/sva-launcher/releases/download/firetv-latest/sva-firetv.apk}"
+SVA_TEST_APK_URL="${SVA_TEST_APK_URL:-https://github.com/jonbondani/sva-launcher/releases/download/firetv-test/sva-firetv-test.apk}"
 
 need_sva() {
   dsh pm list packages "$SVA_PKG" | grep -qx "package:$SVA_PKG" \
@@ -1020,13 +1021,18 @@ need_sva() {
 }
 
 cmd_instalar() {
-  local apk="${1:-}"
-  if [ -z "$apk" ]; then
-    # Sin archivo: descarga la última versión publicada de Sva para Fire TV.
+  local apk="${1:-}" url="" what=""
+  case "$apk" in
+    ""|estable|stable)   url="$SVA_APK_URL"; what="la última Sva estable"; apk="sva-firetv.apk" ;;
+    pruebas|test|prueba) url="$SVA_TEST_APK_URL"; what="la última Sva de pruebas"; apk="sva-firetv-test.apk" ;;
+  esac
+  if [ -n "$url" ]; then
+    # Sin archivo: descarga la versión publicada en GitHub (estable o de pruebas).
     command -v curl >/dev/null 2>&1 || die "Falta curl para descargar Sva."
-    mkdir -p "$BASE_DIR"; apk="$BASE_DIR/sva-firetv.apk"
-    info "Descargando la última Sva…"
-    curl -fL --progress-bar -o "$apk" "$SVA_APK_URL" || die "No se pudo descargar $SVA_APK_URL"
+    mkdir -p "$BASE_DIR"; apk="$BASE_DIR/$apk"
+    info "Descargando $what…"
+    curl -fL --progress-bar -o "$apk.part" "$url" || { rm -f "$apk.part"; die "No se pudo descargar $url"; }
+    mv -f "$apk.part" "$apk"
   fi
   [ -f "$apk" ] || die "No existe el archivo: $apk"
   resolve_target; check_fireos
@@ -1045,6 +1051,7 @@ cmd_instalar() {
         fi
         # Siempre: repone lo que falte y da a Sva el permiso para repararse sola en adelante.
         cmd_sva_inicio on
+        sva_comprobar_home
         return
       fi ;;
     *INSTALL_FAILED_UPDATE_INCOMPATIBLE*)
@@ -1054,6 +1061,28 @@ cmd_instalar() {
     *) die "No se pudo instalar: $out" ;;
   esac
   info "Para que el botón Home abra Sva:  ./firetv-optimizer.sh sva-inicio"
+}
+
+# Tras actualizar, Fire OS a veces deja el servicio de Sva activado pero sin enlazar: el botón
+# Home no responde hasta reiniciar. Se abre Sva, se mira si el servicio está enlazado y, si no,
+# se reinicia el aparato (FIRETV_NO_REBOOT=1 lo evita).
+sva_home_enlazado() {
+  dsh dumpsys accessibility 2>/dev/null | tr -d '\r' | grep -i 'bound services' \
+    | grep -qiE 'LauncherOverrideService|Sva'
+}
+sva_comprobar_home() {
+  dsh am start -n "$SVA_PKG/.MainActivity" >/dev/null 2>&1 || true
+  local i
+  for i in 1 2 3 4 5; do
+    if sva_home_enlazado; then ok "Comprobado: el botón Home abre Sva."; return 0; fi
+    sleep 1
+  done
+  if [ "${FIRETV_NO_REBOOT:-0}" = 1 ]; then
+    warn "El botón Home no responderá hasta que reinicies:  ./firetv-optimizer.sh reiniciar"
+    return 0
+  fi
+  info "Fire OS no ha enganchado aún el botón Home de Sva: reinicio para que lo haga."
+  adb_s reboot && ok "Reiniciando. En ~1 minuto Sva arrancará sola."
 }
 
 # Home instantáneo: Sva se reabre con una alarma del sistema; con min_futurity=0 salta
@@ -1206,7 +1235,8 @@ ${C_BOLD}Comandos${C_0}
   reiniciar            Reinicia la tele
 
 ${C_BOLD}Sva Launcher${C_0}
-  instalar [apk]                 Instala o actualiza Sva (sin archivo: descarga la última)
+  instalar [pruebas|apk]         Instala o actualiza Sva: sin nada, la última estable; "pruebas", la de
+                                 pruebas; o un archivo .apk. Repone el botón Home y reinicia
   sva-inicio [off]               El botón Home abre Sva al instante (off = vuelve el de Amazon)
   sva-equipo "Nombre" <enlace>   Añade o cambia el calendario iCal de un equipo
   sva-quitar-equipo "Nombre"     Quita un equipo de los partidos
