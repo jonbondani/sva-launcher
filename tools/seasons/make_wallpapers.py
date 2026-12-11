@@ -240,92 +240,10 @@ def autumn(rng):
 
 
 def christmas(rng):
-    # A cosy living-room night: deep warm green-to-plum, a decorated tree, gifts, and warm bokeh.
-    # The lower sixth stays dark so Home's dock and pills read over it.
-    img = gradient([(0, "#0b1f22"), (.35, "#123028"), (.62, "#2a2338"), (.82, "#3a2130"), (1, "#140c18")])
-    glow(img, W * .5, H * .34, 520, "#5a8a5f", .22)
-    glow(img, W * .78, H * .7, 360, "#b5612f", .18)
-    stars(img, rng, 120, .4, .5)
-    im = to_image(img).convert("RGBA")
-
-    bulbs = ["#ff5a52", "#ffd45a", "#8ad8ff", "#8bff9a", "#ffb0e6", "#ffd9a0"]
-    lights = []   # (x, y, colour) for the tree baubles, drawn with a halo
-
-    def tree(d, _):
-        cx, base = W * .5, H * .9
-        th = H * .62
-        # Trunk.
-        d.rectangle([cx - th * .035, base, cx + th * .035, base + H * .03], fill="#4a2f1b")
-        # Four green tiers, each a touch snow-capped.
-        tiers = 5
-        for i in range(tiers):
-            t0 = base - th * (i / tiers)
-            wid = th * .42 * (1 - i / tiers * .72)
-            top = t0 - th * .34
-            d.polygon([(cx - wid, t0), (cx + wid, t0), (cx, top)], fill="#14492f")
-            d.polygon([(cx - wid, t0), (cx + wid, t0), (cx, t0 - th * .05)], fill="#0f3a26")
-            d.polygon([(cx - wid * .5, t0 - th * .12), (cx, top), (cx + wid * .42, t0 - th * .14)], fill="#1c5c3a")
-        # Baubles spread over the tree body.
-        for _ in range(46):
-            t = rng.uniform(.06, .95)
-            y = base - th * t
-            spread = th * .40 * (1 - t) ** 1.05
-            x = cx + rng.uniform(-spread, spread)
-            lights.append((x, y, bulbs[rng.integers(0, len(bulbs))]))
-
-    overlay(im, tree)
-
-    def gifts(d, _):
-        base = H * .9
-        boxes = [(-.20, 70, 56, "#c6303a", "#ffd45a"), (-.02, 92, 70, "#2f6db0", "#eef4ff"),
-                 (.17, 64, 52, "#2e8b57", "#ffd45a"), (.30, 80, 60, "#b23a86", "#ffe08a")]
-        for off, w, h, body, ribbon in boxes:
-            x = W * .5 + off * W
-            d.rectangle([x - w / 2, base - h, x + w / 2, base], fill=body)
-            d.rectangle([x - w * .08, base - h, x + w * .08, base], fill=ribbon)
-            d.rectangle([x - w / 2, base - h * .62, x + w / 2, base - h * .46], fill=ribbon)
-
-    overlay(im, gifts)
-
-    def halo(d, _):
-        for x, y, c in lights:
-            d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=c + "77")
-        # Warm bokeh floating in the room.
-        for _ in range(60):
-            x, y = rng.uniform(0, W), rng.uniform(H * .1, H * .8)
-            r = rng.uniform(6, 18)
-            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 210, 140, int(rng.uniform(16, 40))))
-
-    overlay(im, halo, blur=7)
-
-    def topper_and_bulbs(d, _):
-        cx, top = W * .5, H * .9 - H * .62 - H * .34 * .0
-        ty = H * .9 - H * .62 * (4 / 5) - H * .34   # tip of the top tier
-        # A glowing star on top.
-        r = 30
-        pts = []
-        import math as _m
-        for k in range(10):
-            ang = _m.pi / 2 + k * _m.pi / 5
-            rr = r if k % 2 == 0 else r * .42
-            pts.append((cx + _m.cos(ang) * rr, ty - _m.sin(ang) * rr))
-        d.polygon(pts, fill="#fff2c0")
-        for x, y, c in lights:
-            d.ellipse([x - 3.2, y - 3.2, x + 3.2, y + 3.2], fill=c)
-        # A few snowflakes.
-        for _ in range(90):
-            x, y, rr = rng.uniform(0, W), rng.uniform(0, H * .85), rng.uniform(1.2, 2.8)
-            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(255, 255, 255, int(rng.uniform(120, 200))))
-
-    overlay(im, topper_and_bulbs)
-    # Keep the very bottom dark for the dock.
-    band = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    bd = ImageDraw.Draw(band)
-    for k in range(int(H * .16)):
-        a = int(150 * (k / (H * .16)))
-        bd.line([(0, int(H * .84) + k), (W, int(H * .84) + k)], fill=(10, 8, 16, a))
-    im.alpha_composite(band)
-    return im
+    # Flat blue pattern of festive line doodles, in the style of a lift-display Christmas theme.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from christmas_pattern import christmas as pattern
+    return pattern(rng)
 
 
 def winter(rng):
