@@ -60,8 +60,6 @@ key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; shot 03-home-focus-fourth-tile
 key KEYCODE_DPAD_UP 1.5; shot 04-home-up
 key KEYCODE_DPAD_UP 1.5; shot 05-home-top
 key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; shot 06-top-right
-# The weather pill is focused here: its forecast sits on the Home wallpaper too.
-key KEYCODE_DPAD_CENTER 3; shot 06w-weather; key KEYCODE_BACK 2
 # Dock tabs, the shortcut preview panel and Sva's settings.
 key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_DOWN 1.5; shot 06b-dock-home
 key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_CENTER 3; shot 06c-tab-livetv
@@ -78,6 +76,12 @@ sleep 8
 shot 07-matches
 key KEYCODE_BACK 2
 shot 08-back-home
+# The weather forecast (opened from the weather pill) sits on the Home wallpaper too.
+adb shell am force-stop com.sva.launcher
+adb shell am start -W -n com.sva.launcher/.MainActivity > /dev/null; sleep 10
+key KEYCODE_DPAD_UP 1.5; key KEYCODE_DPAD_UP 1.5; key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT
+shot 08w-weather-focus
+key KEYCODE_DPAD_CENTER 3; shot 08x-weather; key KEYCODE_BACK 2
 # With sample inputs (the emulator has none): the shelf has only apps, inputs are behind "Fuentes".
 adb shell am force-stop com.sva.launcher
 adb shell am start -W -n com.sva.launcher/.MainActivity --ez demo_tv_inputs true > /dev/null
