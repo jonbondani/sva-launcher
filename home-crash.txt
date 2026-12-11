@@ -1,0 +1,13 @@
+before crash:      Bound services:{Service[label=jonbontv, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}
+after crash:      Bound services:{Service[label=jonbontv, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}
+after opening Sva:      Bound services:{Service[label=jonbontv, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}
+com.sva.launcher/com.sva.launcher.LauncherOverrideService
+12-11 20:25:02.025  6399  6399 I SvaHomeRepair: wanted=true
+12-11 20:25:13.077  6399  6399 I SvaHomeRepair: unbound
+12-11 20:27:23.828  6458  6458 I SvaHomeRepair: received android.intent.action.MY_PACKAGE_REPLACED
+12-11 20:27:23.829  6458  6458 I SvaHomeRepair: not wanted
+12-11 20:27:31.377  6458  6458 I SvaHomeRepair: wanted=true
+12-11 20:27:40.722  6510  6510 I SvaHomeRepair: wanted=true
+12-11 20:27:50.235  6510  6510 I SvaHomeRepair: list=com.sva.launcher/com.sva.launcher.LauncherOverrideService enabled=1
+12-11 20:28:00.296  6510  6510 I SvaHomeRepair: check: listed=true enabled=1 connected=true stuck=false
+REBOUND_OK

@@ -1,0 +1,10 @@
+    <set name="favoriteChannels">
+        <string>id:BomCine.es@SD</string>
+        <string>id:CineWestern.es@SD</string>
+    </set>
+    <long name="weatherLongitude" value="-4606188812132228792" />
+    <set name="favoriteChannels">
+        <string>id:CineWestern.es@SD</string>
+    </set>
+    <long name="weatherLongitude" value="-4606188812132228792" />
+    <long name="weatherAttemptedAt" value="1797020504637" />

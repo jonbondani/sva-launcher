@@ -1,0 +1,18 @@
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+    User 0: ceDataInode=123482 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+    User 0: ceDataInode=123482 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+12-11 20:21:44.635  5362  5362 I SvaHomeRepair: not wanted
+12-11 20:22:20.208  5562  5562 I SvaHomeRepair: not wanted
+12-11 20:22:54.547  5562  5562 I SvaHomeRepair: not wanted
+12-11 20:23:09.396  5562  5562 I SvaHomeRepair: not wanted
+12-11 20:23:16.605  5843  5843 I SvaHomeRepair: not wanted
+12-11 20:23:51.494  5938  5938 I SvaHomeRepair: not wanted
+12-11 20:24:52.541  5938  5938 I SvaHomeRepair: wanted=true
+12-11 20:24:59.598  5938  5938 I SvaHomeRepair: unbound
+12-11 20:25:02.002  6399  6399 I SvaHomeRepair: received android.intent.action.MY_PACKAGE_REPLACED
+12-11 20:25:02.003  6399  6399 I SvaHomeRepair: unbound by the update: restoring
+12-11 20:25:02.009  6399  6399 I SvaHomeRepair: list= enabled=0
+12-11 20:25:02.025  6399  6399 I SvaHomeRepair: wanted=true

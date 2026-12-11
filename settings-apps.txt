@@ -1,0 +1,5 @@
+text="✓  Camera"
+class="android.widget.Button"
+before: <string name="selectedApps">com.android.calendar&#10;com.android.deskclock&#10;com.android.camera2&#10;com.android.contacts&#10;com.android.documentsui&#10;com.android.gallery3d&#10;com.android.messaging&#10;com.android.dialer&#10;com.android.quicksearchbox&#10;com.android.settings&#10;com.android.traceur&#10;org.chromium.webview_shell 
+after:  <string name="selectedApps">com.android.calendar&#10;com.android.deskclock&#10;com.android.contacts&#10;com.android.documentsui&#10;com.android.gallery3d&#10;com.android.messaging&#10;com.android.dialer&#10;com.android.quicksearchbox&#10;com.android.settings&#10;com.android.traceur&#10;org.chromium.webview_shell 
+TOGGLE_SAVED

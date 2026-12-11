@@ -1,0 +1,400 @@
+12-11 20:24:59.280     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-11 20:24:59.067   157   157 I servicemanager: Tried to unregister apexservice, but there is about to be a client.
+12-11 20:24:59.289     0     0 I AidlLazyServiceRegistrar: Failed to unregister service apexservice
+12-11 20:24:59.337  6369  6371 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:24:45.259   510   541 D AutofillManagerService: onBackKeyPressed()
+12-11 20:24:59.340   510   510 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@55c248e
+12-11 20:24:59.469  2286  2286 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-11 20:24:59.471  2286  2290 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:24:59.468   510   510 W Binder:510_12: type=1400 audit(0.0:754): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:24:59.524  2286  2286 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-11 20:24:59.598  5938  5938 I SvaHomeRepair: unbound
+12-11 20:24:59.468   510   510 W Binder:510_12: type=1400 audit(0.0:755): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:24:59.651   510   827 W WindowManager: Cannot find window which accessibility connection is added to
+12-11 20:24:59.651   510   538 W WindowManager: Failed looking up window session=Session{27171e6 5938:u0a10130} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5425 com.android.server.wm.WindowManagerService.removeWindow:1892 com.android.server.wm.Session.remove:193 
+12-11 20:24:59.468   510   510 I chatty  : uid=1000(system) Binder:510_3 identical 1 line
+12-11 20:24:59.952   510   510 W Binder:510_12: type=1400 audit(0.0:757): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:25:00.071   715   715 D KeyguardClockSwitch: Updating clock: 825
+12-11 20:25:00.666   510   608 W RuleEvaluation: Integrity rule files are not available.
+12-11 20:25:00.708   510   566 I PackageManager: Integrity check passed for file:///data/app/vmdl135269827.tmp
+12-11 20:25:00.810   510   566 I PackageParser2: Parse times for '/data/app/vmdl135269827.tmp': parse=103ms, update_cache=0 ms
+12-11 20:25:00.816   510   549 I ActivityManager: Force stopping com.sva.launcher appid=10130 user=-1: installPackageLI
+12-11 20:25:00.817   510   549 I ActivityManager: Killing 5938:com.sva.launcher/u0a130 (adj 0): stop com.sva.launcher due to installPackageLI
+12-11 20:25:00.821   510   549 W ActivityTaskManager: Force removing ActivityRecord{4a2e79b u0 com.sva.launcher/.MainActivity t24 f}}: app died, no saved state
+12-11 20:25:00.827   510   566 I PackageManager: Update package com.sva.launcher code path from /data/app/~~l9tlJkk5BghtvG2ol8BQpg==/com.sva.launcher-pxwBlVdjFbdmBzi5hq6wFg== to /data/app/~~ACKJ4rMe0LqNr8jXTTM1jw==/com.sva.launcher-Pj32sY0a-OMjyJyvTLgHmw==; Retain data and using new
+12-11 20:25:00.827   510   566 I PackageManager: Update package com.sva.launcher resource path from /data/app/~~l9tlJkk5BghtvG2ol8BQpg==/com.sva.launcher-pxwBlVdjFbdmBzi5hq6wFg== to /data/app/~~ACKJ4rMe0LqNr8jXTTM1jw==/com.sva.launcher-Pj32sY0a-OMjyJyvTLgHmw==; Retain data and using new
+12-11 20:25:00.845   510   566 D CompatibilityChangeReporter: Compat change id reported: 135549675; UID 10130; state: ENABLED
+12-11 20:25:00.846   510   566 I PackageManager: Permission ownership changed. Updating all permissions.
+12-11 20:25:01.072     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-11 20:25:01.074     0     0 I binder  : undelivered transaction 295395, process died.
+12-11 20:25:01.076     0     0 I binder  : undelivered transaction 295403, process died.
+12-11 20:25:00.859   279   279 I Zygote  : Process 5938 exited due to signal 9 (Killed)
+12-11 20:25:00.866   510   551 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 5938 in 45ms
+12-11 20:25:00.868   510   566 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-11 20:25:00.868   510   566 D PackageManager: Clear ephemeral installer activity
+12-11 20:25:00.868   300   340 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.869   510   549 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-11 20:25:00.874   510   543 W ActivityManager: setHasOverlayUi called on unknown pid: 5938
+12-11 20:25:00.878   419   427 E installd: Couldn't opendir /data/app/vmdl135269827.tmp: No such file or directory
+12-11 20:25:00.878   419   427 E installd: Failed to delete /data/app/vmdl135269827.tmp: No such file or directory
+12-11 20:25:00.878   510   566 I ActivityManager: Force stopping com.sva.launcher appid=10130 user=0: pkg removed
+12-11 20:25:00.879  2286  2290 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:25:00.885   300   340 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 20:25:00.876   510   510 W Binder:510_12: type=1400 audit(0.0:758): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:25:00.898   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sva.launcher flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-11 20:25:00.898   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sva.launcher flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-11 20:25:00.899   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sva.launcher flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-11 20:25:00.900   704   704 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-11 20:25:00.901   300   340 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 20:25:00.901  1401  1401 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sva.launcher. Reason: package android.intent.action.PACKAGE_REMOVED
+12-11 20:25:00.902   704   704 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-11 20:25:00.902   704   704 D AvrcpMediaPlayerList: Name of package changed: com.sva.launcher
+12-11 20:25:00.904   510   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 20:25:00.904   510   603 I chatty  : uid=1000(system) InputReader identical 1 line
+12-11 20:25:00.904   510   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 20:25:00.906  1401  1401 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sva.launcher. Reason: package android.intent.action.PACKAGE_ADDED
+12-11 20:25:00.907   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f64ad000 0x3f6c96000]
+12-11 20:25:00.909   510   510 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-11 20:25:00.910   510   510 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AJ0
+12-11 20:25:00.913   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f6c96000 0x3f747f000]
+12-11 20:25:00.914   279   279 D Zygote  : Forked child process 6381
+12-11 20:25:00.915   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f747f000 0x3f7c68000]
+12-11 20:25:00.917   300   340 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 20:25:00.924   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f4000000 0x3f4970000]
+12-11 20:25:00.927  6381  6381 W ndroid.keychai: Unexpected CPU variant for X86 using defaults: x86_64
+12-11 20:25:00.934   300   340 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 20:25:00.937   510   549 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-11 20:25:00.950   157   157 I servicemanager: Notifying apexservice they have clients: 1
+12-11 20:25:00.955   300   340 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 20:25:00.965   510   550 W ActivityManager: Slow operation: 56ms so far, now at startProcess: done updating battery stats
+12-11 20:25:00.965   510   550 W ActivityManager: Slow operation: 57ms so far, now at startProcess: building log message
+12-11 20:25:00.965   510   550 I ActivityManager: Start proc 6381:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-11 20:25:00.965   510   550 W ActivityManager: Slow operation: 57ms so far, now at startProcess: starting to update pids map
+12-11 20:25:00.965   510   550 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating pids map
+12-11 20:25:00.965   510   550 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-11 20:25:01.170     0     0 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 1
+12-11 20:25:00.984   510   548 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-11 20:25:01.008   420   703 E IPCThreadState: binder thread pool (1 threads) starved for 136 ms
+12-11 20:25:01.010   279   279 D Zygote  : Forked child process 6399
+12-11 20:25:01.015  6399  6399 I om.sva.launche: Late-enabling -Xcheck:jni
+12-11 20:25:01.019   510   550 W ActivityManager: Slow operation: 82ms so far, now at startProcess: returned from zygote!
+12-11 20:25:01.020   382   406 I adbd    : jdwp connection from 6381
+12-11 20:25:01.024  2315  2315 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.sva.launcher/com.sva.launcher.MainActivity}, intent component: ComponentInfo{com.sva.launcher/com.sva.launcher.MainActivity}
+12-11 20:25:01.025   510   550 W ActivityManager: Slow operation: 88ms so far, now at startProcess: done updating battery stats
+12-11 20:25:01.025   510   550 W ActivityManager: Slow operation: 88ms so far, now at startProcess: building log message
+12-11 20:25:01.025   510   550 I ActivityManager: Start proc 6399:com.sva.launcher/u0a130 for broadcast {com.sva.launcher/com.sva.launcher.HomeRepair}
+12-11 20:25:01.025   510   550 W ActivityManager: Slow operation: 88ms so far, now at startProcess: starting to update pids map
+12-11 20:25:01.025  2315  2315 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}, intent component: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+12-11 20:25:01.029   510   550 W ActivityManager: Slow operation: 92ms so far, now at startProcess: done updating pids map
+12-11 20:25:01.030   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f4970000 0x3f52e0000]
+12-11 20:25:01.032  6399  6399 I om.sva.launche: Unquickening 12 vdex files!
+12-11 20:25:01.033  6399  6399 W om.sva.launche: Unexpected CPU variant for X86 using defaults: x86_64
+12-11 20:25:01.046   382   406 I adbd    : jdwp connection from 6399
+12-11 20:25:01.117   747  5917 I PermissionControllerServiceImpl: Updating user sensitive for uid 10130
+12-11 20:25:01.245  6381  6381 I ndroid.keychai: The ClassLoaderContext is a special shared library.
+12-11 20:25:01.252  1053  1053 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 20:25:01.253  1053  1053 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 20:25:01.258  1053  1053 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-11 20:25:01.311  6381  6381 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:25:01.311  6381  6381 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:25:00.876   510   510 W Binder:510_12: type=1400 audit(0.0:759): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:25:00.876   510   510 W Binder:510_12: type=1400 audit(0.0:760): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:25:01.564  6381  6420 W KeyChain: Creating new DB.
+12-11 20:25:01.635  2315  2315 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-11 20:25:01.651   510   520 I system_server: Background concurrent copying GC freed 191916(8807KB) AllocSpace objects, 51(2224KB) LOS objects, 49% free, 10231KB/19MB, paused 45us total 766.384ms
+12-11 20:25:01.778   510  5354 D CompatibilityChangeReporter: Compat change id reported: 136274596; UID 1000; state: ENABLED
+12-11 20:25:01.990  6399  6399 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:25:01.990  6399  6399 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:25:02.002  6399  6399 I SvaHomeRepair: received android.intent.action.MY_PACKAGE_REPLACED
+12-11 20:25:02.003  6399  6399 I SvaHomeRepair: unbound by the update: restoring
+12-11 20:25:02.005   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3fa12b000 0x3faa9b000]
+12-11 20:25:02.009  6399  6399 I SvaHomeRepair: list= enabled=0
+12-11 20:25:02.025  6399  6399 I SvaHomeRepair: wanted=true
+12-11 20:25:02.248  2315  2327 I system:ui: NativeAlloc concurrent copying GC freed 6151(331KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 2706KB/5412KB, paused 20us total 125.586ms
+12-11 20:25:03.848   510  1398 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-11 20:25:05.950   157   157 I servicemanager: Notifying apexservice they have clients: 0
+12-11 20:25:06.170     0     0 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 0
+12-11 20:25:06.174     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-11 20:25:05.957   157   157 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 20:25:06.177     0     0 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-11 20:25:06.180     0     0 I init    : Service 'apexd' (pid 6363) exited with status 0 oneshot service took 7.575000 seconds in background
+12-11 20:25:06.183     0     0 I init    : Sending signal 9 to service 'apexd' (pid 6363) process group...
+12-11 20:25:06.185     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 6363 in 0ms
+12-11 20:25:06.661   510  2475 D WifiNl80211Manager: Scan result ready event
+12-11 20:25:06.661   510  2475 D WifiNative: Scan result ready event
+12-11 20:25:07.403  6399  6427 D ProfileInstaller: Installing profile for com.sva.launcher
+12-11 20:25:08.904  6430  6432 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:25:08.918   157   157 I servicemanager: Since 'apexservice' could not be found, trying to start it as a lazy AIDL service
+12-11 20:25:09.138     0     0 I init    : starting service 'apexd'...
+12-11 20:25:09.140     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/apexservice' from pid: 157 (/system/bin/servicemanager)
+12-11 20:25:09.146     0     0 I apexd   : Scanning /system/apex for preinstalled data
+12-11 20:25:09.149     0     0 I apexd   : Scanning /system_ext/apex for preinstalled data
+12-11 20:25:09.150     0     0 I apexd   : ... does not exist. Skipping
+12-11 20:25:09.152     0     0 I apexd   : Scanning /product/apex for preinstalled data
+12-11 20:25:09.153     0     0 I apexd   : ... does not exist. Skipping
+12-11 20:25:09.154     0     0 I apexd   : Scanning /vendor/apex for preinstalled data
+12-11 20:25:09.156     0     0 I apexd   : ... does not exist. Skipping
+12-11 20:25:09.157     0     0 I apexd   : Populating APEX database from mounts...
+12-11 20:25:09.158     0     0 I apexd   : Found "/apex/com.android.neuralnetworks@300000000" backed by file /system/apex/com.android.neuralnetworks.apex
+12-11 20:25:09.161     0     0 I apexd   : Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+12-11 20:25:09.163     0     0 I apexd   : Found "/apex/com.android.resolv@300000000" backed by file /system/apex/com.android.resolv.apex
+12-11 20:25:09.166     0     0 I apexd   : Found "/apex/com.android.extservices@300000000" backed by file /system/apex/com.android.extservices.apex
+12-11 20:25:09.169     0     0 I apexd   : Found "/apex/com.android.tethering@300000000" backed by file /system/apex/com.android.tethering.apex
+12-11 20:25:09.171     0     0 I apexd   : Found "/apex/com.android.cellbroadcast@300000000" backed by file /system/apex/com.android.cellbroadcast.apex
+12-11 20:25:09.174     0     0 I apexd   : Found "/apex/com.android.vndk.v30@1" backed by file /system/apex/com.android.vndk.current.apex
+12-11 20:25:09.177     0     0 I apexd   : Found "/apex/com.android.art@1" backed by file /system/apex/com.android.art.debug.apex
+12-11 20:25:09.179     0     0 I apexd   : Found "/apex/com.android.conscrypt@300000000" backed by file /system/apex/com.android.conscrypt.apex
+12-11 20:25:09.182     0     0 I apexd   : Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+12-11 20:25:09.185     0     0 I apexd   : Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+12-11 20:25:09.187     0     0 I apexd   : Found "/apex/com.android.permission@300000000" backed by file /system/apex/com.android.permission.apex
+12-11 20:25:09.190     0     0 I apexd   : Found "/apex/com.android.media@300000000" backed by file /system/apex/com.android.media.apex
+12-11 20:25:09.192     0     0 I apexd   : Found "/apex/com.android.adbd@300000000" backed by file /system/apex/com.android.adbd.apex
+12-11 20:25:09.194     0     0 I apexd   : Found "/apex/com.android.mediaprovider@300000000" backed by file /system/apex/com.android.mediaprovider.apex
+12-11 20:25:09.197     0     0 I apexd   : Found "/apex/com.android.ipsec@300000000" backed by file /system/apex/com.android.ipsec.apex
+12-11 20:25:09.200     0     0 I apexd   : Found "/apex/com.android.tzdata@300000000" backed by file /system/apex/com.android.tzdata.apex
+12-11 20:25:09.202     0     0 I apexd   : Found "/apex/com.android.media.swcodec@300000000" backed by file /system/apex/com.android.media.swcodec.apex
+12-11 20:25:09.205     0     0 I apexd   : Found "/apex/com.android.os.statsd@300000000" backed by file /system/apex/com.android.os.statsd.apex
+12-11 20:25:09.207     0     0 I apexd   : Found "/apex/com.android.wifi@300000000" backed by file /system/apex/com.android.wifi.apex
+12-11 20:25:09.210     0     0 I apexd   : Found "/apex/com.android.sdkext@300000000" backed by file /system/apex/com.android.sdkext.apex
+12-11 20:25:09.212     0     0 I apexd   : 21 packages restored.
+12-11 20:25:08.996   157   157 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 20:25:09.213     0     0 I AidlLazyServiceRegistrar: Registering service apexservice
+12-11 20:25:09.215     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-11 20:25:08.999   157   157 I servicemanager: Tried to unregister apexservice, but there is about to be a client.
+12-11 20:25:09.219     0     0 I AidlLazyServiceRegistrar: Failed to unregister service apexservice
+12-11 20:25:09.231     0     0 D logd    : logdr: UID=2000 GID=2000 PID=6440 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-11 20:25:10.950   157   157 I servicemanager: Notifying apexservice they have clients: 1
+12-11 20:25:11.170     0     0 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 1
+12-11 20:25:13.071  6446  6448 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:25:13.073   510   510 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@a29e646
+12-11 20:25:13.077  6399  6399 I SvaHomeRepair: unbound
+12-11 20:25:13.087   510  2421 W WindowManager: Cannot find window which accessibility connection is added to
+12-11 20:25:13.087   510  2475 I ActivityManager: Killing 2108:com.android.dynsystem/1000 (adj 975): empty #17
+12-11 20:25:13.088   510  2475 W WindowManager: Failed looking up window session=Session{67025a3 6399:u0a10130} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:5425 com.android.server.wm.WindowManagerService.removeWindow:1892 com.android.server.wm.Session.remove:193 
+12-11 20:25:13.096   279   279 I Zygote  : Process 2108 exited due to signal 9 (Killed)
+12-11 20:25:13.137   510   551 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 2108 in 44ms
+12-11 20:25:18.993     0     0 W healthd : battery none chg=a
+12-11 20:25:20.983   490   490 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-11 20:25:20.983   490   490 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-11 20:25:21.121   476   476 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-11 20:25:21.121   476   476 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-11 20:26:00.001   715   715 D KeyguardClockSwitch: Updating clock: 826
+12-11 20:26:00.021   715   715 D KeyguardClockSwitch: Updating clock: 826
+12-11 20:26:21.038   490   490 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-11 20:26:21.038   490   490 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-11 20:26:21.138   476   476 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-11 20:26:21.138   476   476 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-11 20:27:00.001   715   715 D KeyguardClockSwitch: Updating clock: 827
+12-11 20:27:21.088   490   490 E wifi_forwarder: qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:wififorward' service: Invalid argument
+12-11 20:27:21.088   490   490 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-11 20:27:21.188   476   476 E netmgr  : qemu_pipe_open_ns:62: Could not connect to the 'pipe:qemud:network' service: Invalid argument
+12-11 20:27:21.188   476   476 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-11 20:27:23.101  2286  2286 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-11 20:27:23.102  2286  2290 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:27:23.103  2286  2286 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-11 20:27:23.100   510   510 W Binder:510_13: type=1400 audit(0.0:761): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:27:23.305   510   608 W RuleEvaluation: Integrity rule files are not available.
+12-11 20:27:23.305   510   566 I PackageManager: Integrity check passed for file:///data/app/vmdl915057930.tmp
+12-11 20:27:23.307   510   549 I ActivityManager: Force stopping com.sva.launcher appid=10130 user=-1: installPackageLI
+12-11 20:27:23.308   510   549 I ActivityManager: Killing 6399:com.sva.launcher/u0a130 (adj 905): stop com.sva.launcher due to installPackageLI
+12-11 20:27:23.308   510   566 I PackageManager: Update package com.sva.launcher code path from /data/app/~~ACKJ4rMe0LqNr8jXTTM1jw==/com.sva.launcher-Pj32sY0a-OMjyJyvTLgHmw== to /data/app/~~gogSS2GSshGpF-xMj3tdbQ==/com.sva.launcher-zt2LanNbOT-GSfL8cnaWkQ==; Retain data and using new
+12-11 20:27:23.308   510   566 I PackageManager: Update package com.sva.launcher resource path from /data/app/~~ACKJ4rMe0LqNr8jXTTM1jw==/com.sva.launcher-Pj32sY0a-OMjyJyvTLgHmw== to /data/app/~~gogSS2GSshGpF-xMj3tdbQ==/com.sva.launcher-zt2LanNbOT-GSfL8cnaWkQ==; Retain data and using new
+12-11 20:27:23.309   510   566 D CompatibilityChangeReporter: Compat change id reported: 135549675; UID 10130; state: ENABLED
+12-11 20:27:23.309   510   566 I PackageManager: Permission ownership changed. Updating all permissions.
+12-11 20:27:23.100   510   510 I chatty  : uid=1000(system) Binder:510_3 identical 2 lines
+12-11 20:27:23.204   510   510 W Binder:510_13: type=1400 audit(0.0:764): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:27:23.313   279   279 I Zygote  : Process 6399 exited due to signal 9 (Killed)
+12-11 20:27:23.314   510   543 W ActivityManager: setHasOverlayUi called on unknown pid: 6399
+12-11 20:27:23.324   510   566 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-11 20:27:23.324   510   566 D PackageManager: Clear ephemeral installer activity
+12-11 20:27:23.328   419   427 E installd: Couldn't opendir /data/app/vmdl915057930.tmp: No such file or directory
+12-11 20:27:23.328   419   427 E installd: Failed to delete /data/app/vmdl915057930.tmp: No such file or directory
+12-11 20:27:23.331  2286  2290 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:26:18.993     0     0 I chatty  : uid=0(root) logd identical 1 line
+12-11 20:27:18.993     0     0 W healthd : battery none chg=a
+12-11 20:27:23.548     0     0 W audit   : audit_lost=8 audit_rate_limit=5 audit_backlog_limit=64
+12-11 20:27:23.556     0     0 E audit   : rate limit exceeded
+12-11 20:27:23.336   510   566 I ActivityManager: Force stopping com.sva.launcher appid=10130 user=0: pkg removed
+12-11 20:27:23.324   510   510 W Binder:510_13: type=1400 audit(0.0:765): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:27:23.344   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.sva.launcher flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-11 20:27:23.344  1401  1401 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sva.launcher. Reason: package android.intent.action.PACKAGE_REMOVED
+12-11 20:27:23.324   510   510 W Binder:510_13: type=1400 audit(0.0:766): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 20:27:23.348   704   704 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-11 20:27:23.350   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sva.launcher flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-11 20:27:23.351   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.sva.launcher flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-11 20:27:23.351  1401  1401 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.sva.launcher. Reason: package android.intent.action.PACKAGE_ADDED
+12-11 20:27:23.352   704   704 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-11 20:27:23.352   704   704 D AvrcpMediaPlayerList: Name of package changed: com.sva.launcher
+12-11 20:27:23.352   510   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 20:27:23.355   510   603 I chatty  : uid=1000(system) InputReader identical 1 line
+12-11 20:27:23.355   510   603 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 20:27:23.357   510   551 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 6399 in 44ms
+12-11 20:27:23.359   510   510 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AKE
+12-11 20:27:23.384   510   549 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-11 20:27:23.384   510   550 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-11 20:27:23.386  1053  1053 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 20:27:23.396  1053  1053 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 20:27:23.408   279   279 D Zygote  : Forked child process 6458
+12-11 20:27:23.409   510   550 I ActivityManager: Start proc 6458:com.sva.launcher/u0a130 for broadcast {com.sva.launcher/com.sva.launcher.HomeRepair}
+12-11 20:27:23.423  6458  6458 I om.sva.launche: Late-enabling -Xcheck:jni
+12-11 20:27:23.433  6458  6458 I om.sva.launche: Unquickening 12 vdex files!
+12-11 20:27:23.434  6458  6458 W om.sva.launche: Unexpected CPU variant for X86 using defaults: x86_64
+12-11 20:27:23.450   510   548 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-11 20:27:23.456   747  2031 I PermissionControllerServiceImpl: Updating user sensitive for uid 10130
+12-11 20:27:23.457  1053  1053 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-11 20:27:23.469   382   406 I adbd    : jdwp connection from 6458
+12-11 20:27:23.533  2315  2315 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.sva.launcher/com.sva.launcher.MainActivity}, intent component: ComponentInfo{com.sva.launcher/com.sva.launcher.MainActivity}
+12-11 20:27:23.533  2315  2315 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}, intent component: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+12-11 20:27:23.764  6458  6458 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:27:23.765  6458  6458 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:27:23.828  6458  6458 I SvaHomeRepair: received android.intent.action.MY_PACKAGE_REPLACED
+12-11 20:27:23.829  6458  6458 I SvaHomeRepair: not wanted
+12-11 20:27:29.428  6458  6481 D ProfileInstaller: Installing profile for com.sva.launcher
+12-11 20:27:31.354  6484  6486 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:27:31.370  6489  6491 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:27:31.377  6458  6458 I SvaHomeRepair: wanted=true
+12-11 20:27:31.445  6495  6497 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:27:39.480  6504  6506 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+--------- beginning of crash
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: FATAL EXCEPTION: main
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: Process: com.sva.launcher, PID: 6458
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: android.app.RemoteServiceException: shell-induced crash
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2005)
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 20:27:39.481  6458  6458 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-11 20:27:39.484   510  6507 I DropBoxManagerService: add tag=data_app_crash isTagEnabled=true flags=0x2
+12-11 20:27:39.484  6458  6458 I Process : Sending signal. PID: 6458 SIG: 9
+12-11 20:27:39.490   510  2475 I WindowManager: WIN DEATH: Window{f646536 u0 com.sva.launcher}
+12-11 20:27:39.490   510  2475 W InputDispatcher: Attempted to unregister already unregistered input channel 'f646536 com.sva.launcher (server)'
+12-11 20:27:39.490   279   279 I Zygote  : Process 6458 exited due to signal 9 (Killed)
+12-11 20:27:39.491   510  2078 I ActivityManager: Process com.sva.launcher (pid 6458) has died: vis BFGS
+12-11 20:27:39.491   510   551 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 6458 in 0ms
+12-11 20:27:39.492   510  5267 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d41a85e
+12-11 20:27:39.492   510  2078 W ActivityManager: Scheduling restart of crashed service com.sva.launcher/.LauncherOverrideService in 1000ms for connection
+12-11 20:27:39.494   510   538 W WindowManager: Cannot find window which accessibility connection is added to
+12-11 20:27:39.503   510   543 W ActivityManager: setHasOverlayUi called on unknown pid: 6458
+12-11 20:27:40.494   510   549 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-11 20:27:40.494   510   550 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-11 20:27:40.498   279   279 D Zygote  : Forked child process 6510
+12-11 20:27:40.499   510   550 I ActivityManager: Start proc 6510:com.sva.launcher/u0a130 for service {com.sva.launcher/com.sva.launcher.LauncherOverrideService}
+12-11 20:27:40.501  6510  6510 I om.sva.launche: Late-enabling -Xcheck:jni
+12-11 20:27:40.510  6510  6510 I om.sva.launche: Unquickening 12 vdex files!
+12-11 20:27:40.511  6510  6510 W om.sva.launche: Unexpected CPU variant for X86 using defaults: x86_64
+12-11 20:27:40.513   382   406 I adbd    : jdwp connection from 6510
+12-11 20:27:40.706  6510  6510 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:27:40.706  6510  6510 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 20:27:40.722  6510  6510 I SvaHomeRepair: wanted=true
+12-11 20:27:40.950   157   157 I servicemanager: Notifying apexservice they have clients: 0
+12-11 20:27:41.170     0     0 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 0
+12-11 20:27:41.174     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-11 20:27:40.957   157   157 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 20:27:41.177     0     0 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-11 20:27:41.180     0     0 I init    : Service 'apexd' (pid 6437) exited with status 0 oneshot service took 152.039993 seconds in background
+12-11 20:27:41.183     0     0 I init    : Sending signal 9 to service 'apexd' (pid 6437) process group...
+12-11 20:27:41.184     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 6437 in 0ms
+12-11 20:27:46.567  6510  6533 D ProfileInstaller: Installing profile for com.sva.launcher
+12-11 20:27:46.661   510  5267 D WifiNl80211Manager: Scan result ready event
+12-11 20:27:46.661   510  5267 D WifiNative: Scan result ready event
+12-11 20:27:49.510   510   543 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-11 20:27:49.511   510  5267 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.sva.launcher/.MainActivity} from uid 2000
+12-11 20:27:49.512   412   412 I perfetto: ing_service_impl.cc:758 Configured tracing session 27, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 20:27:49.512   407   407 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=27)
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.516   510   538 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-11 20:27:49.524   510   543 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-11 20:27:49.537   407   407 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-11 20:27:49.753     0     0 W perfetto: enabled ftrace
+12-11 20:27:49.542  6510  6547 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-11 20:27:49.543  6510  6547 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-11 20:27:49.544  6510  6547 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-11 20:27:49.646   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f52e0000 0x3f5ac9000]
+12-11 20:27:49.750   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f5cc4000 0x3f64ad000]
+12-11 20:27:49.958   715   730 I ndroid.systemu: NativeAlloc concurrent copying GC freed 9279(603KB) AllocSpace objects, 9(180KB) LOS objects, 49% free, 6419KB/12MB, paused 26us total 138.070ms
+12-11 20:27:50.235  6510  6510 I SvaHomeRepair: list=com.sva.launcher/com.sva.launcher.LauncherOverrideService enabled=1
+12-11 20:27:50.380  6510  6532 D HostConnection: HostConnection::get() New Host Connection established 0x733133f8fc90, tid 6532
+12-11 20:27:50.403  6510  6532 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 20:27:50.441   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f4000000 0x3f47e9000]
+12-11 20:27:50.455   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 20:27:50.457  6510  6532 D EGL_emulation: eglCreateContext: 0x733123fd6040: maj 3 min 0 rcv 3
+12-11 20:27:50.458  6510  6532 D EGL_emulation: eglMakeCurrent: 0x733123fd6040: ver 3 0 (tinfo 0x7330c3fde3f0) (first time)
+12-11 20:27:50.465   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f6c96000 0x3f747f000]
+12-11 20:27:50.485   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 20:27:50.485  6510  6532 I Gralloc4: mapper 4.x is not supported
+12-11 20:27:50.486  6510  6532 D HostConnection: createUnique: call
+12-11 20:27:50.486  6510  6532 D HostConnection: HostConnection::get() New Host Connection established 0x733133f8ff90, tid 6532
+12-11 20:27:50.486  6510  6532 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-11 20:27:50.486  6510  6532 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+12-11 20:27:50.493  6510  6532 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 20:27:50.494   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f747f000 0x3f7c68000]
+12-11 20:27:50.498   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f47e9000 0x3f4fd2000]
+12-11 20:27:50.499   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3faa9b000 0x3fb284000]
+12-11 20:27:50.508  6510  6521 I om.sva.launche: JIT allocated 76KB for compiled code of void android.view.View.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-11 20:27:50.571   510  2389 D HostConnection: HostConnection::get() New Host Connection established 0x733133f93950, tid 2389
+12-11 20:27:50.693   510  2389 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 20:27:50.858   510  2389 D EGL_emulation: eglCreateContext: 0x733124044880: maj 3 min 0 rcv 3
+12-11 20:27:51.141  6510  6555 W SystemServiceRegistry: No service published for: tv_input
+12-11 20:27:51.193   510  2389 D EGL_emulation: eglMakeCurrent: 0x733124044880: ver 3 0 (tinfo 0x7330c4098c30) (first time)
+12-11 20:27:52.314  6510  6532 I OpenGLRenderer: Davey! duration=2228ms; Flags=1, IntendedVsync=1004589386230, Vsync=1004756052890, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1004768738873, AnimationStart=1004768741338, PerformTraversalsStart=1004769596185, DrawStart=1004999821814, SyncQueued=1005004513238, SyncStart=1005005886084, IssueDrawCommandsStart=1005024509296, SwapBuffers=1006745214544, FrameCompleted=1006819157541, DequeueBufferDuration=909739, QueueBufferDuration=2275802, GpuCompleted=0, 
+12-11 20:27:52.316   510   548 D ArtManagerInternalImpl: /data/misc/iorapd/com.sva.launcher/131/com.sva.launcher.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 20:27:52.316   510   548 I ActivityTaskManager: Displayed com.sva.launcher/.MainActivity: +2s804ms
+12-11 20:27:52.317   510   543 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-11 20:27:52.388  6510  6510 I Choreographer: Skipped 127 frames!  The application may be doing too much work on its main thread.
+12-11 20:27:52.621  6510  6532 I OpenGLRenderer: Davey! duration=2353ms; Flags=0, IntendedVsync=1004772721793, Vsync=1006889388375, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1006893477351, AnimationStart=1006893479636, PerformTraversalsStart=1006895406556, DrawStart=1006898976234, SyncQueued=1006900006429, SyncStart=1006900154215, IssueDrawCommandsStart=1006900236890, SwapBuffers=1007028813703, FrameCompleted=1007126829997, DequeueBufferDuration=638863, QueueBufferDuration=51894891, GpuCompleted=0, 
+12-11 20:27:52.779   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f747f000 0x3f7c68000]
+12-11 20:27:52.987  6510  6522 I om.sva.launche: NativeAlloc concurrent copying GC freed 228741(8038KB) AllocSpace objects, 158(7592KB) LOS objects, 49% free, 6988KB/13MB, paused 24us total 185.660ms
+12-11 20:27:53.546   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f4000000 0x3f47e9000]
+12-11 20:27:53.547  6510  6532 I OpenGLRenderer: Davey! duration=1142ms; Flags=1, IntendedVsync=1006906091118, Vsync=1007222757772, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1007236842606, AnimationStart=1007236844369, PerformTraversalsStart=1007251231594, DrawStart=1007292949532, SyncQueued=1007298244164, SyncStart=1007302750302, IssueDrawCommandsStart=1007337566745, SwapBuffers=1008047767365, FrameCompleted=1008053069921, DequeueBufferDuration=1190615, QueueBufferDuration=264814, GpuCompleted=0, 
+12-11 20:27:53.555  6510  6510 W InputMethodManager: Ignoring onBind: cur seq=226, given seq=225
+12-11 20:27:53.556  6510  6510 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+12-11 20:27:53.645   510  1398 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-11 20:27:53.918   299  4395 D goldfish-address-space: claimShared: Ask to claim region [0x3f6c96000 0x3f747f000]
+12-11 20:27:53.923  6510  6532 I OpenGLRenderer: Davey! duration=1167ms; Flags=0, IntendedVsync=1007256085081, Vsync=1008056085049, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1008061475464, AnimationStart=1008061477167, PerformTraversalsStart=1008062503575, DrawStart=1008062608481, SyncQueued=1008062910635, SyncStart=1008068350938, IssueDrawCommandsStart=1008069143349, SwapBuffers=1008416334431, FrameCompleted=1008429019028, DequeueBufferDuration=6468095, QueueBufferDuration=2459582, GpuCompleted=0, 
+12-11 20:27:54.517   407   407 I perfetto: probes_producer.cc:329  Producer stop (id=27)
+12-11 20:27:54.519   412   412 I perfetto: ng_service_impl.cc:1948 Tracing session 27 ended, total sessions:0
+12-11 20:27:54.526   407   407 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 20:27:54.740     0     0 W perfetto: disabled ftrace
+12-11 20:28:00.002   715   715 D KeyguardClockSwitch: Updating clock: 828
+12-11 20:28:00.296  6510  6510 I SvaHomeRepair: check: listed=true enabled=1 connected=true stuck=false
+12-11 20:28:08.017  6573  6574 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 20:28:08.271     0     0 D logd    : logdr: UID=2000 GID=2000 PID=6576 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-11 20:28:08.539     0     0 D logd    : logdr: UID=2000 GID=2000 PID=6584 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
