@@ -54,7 +54,7 @@ jobs:
           gh release delete firetv-test --yes --cleanup-tag || true
           gh release create firetv-test sva-firetv-test.apk \
             --prerelease --target "$GITHUB_SHA" \
-            --title "Sva PRUEBAS ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
+            --title "jonbontv PRUEBAS ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
             --notes "Versión de pruebas, no se ofrece como actualización. Instalar a mano solo para probar."
       - name: Stremio account check (counts only, needs STREMIO_EMAIL / STREMIO_PASSWORD secrets)
         env:

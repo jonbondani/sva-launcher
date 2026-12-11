@@ -212,7 +212,7 @@ public final class TvFilePickerActivity extends Activity {
         rows.removeAllViews();
         if (!hasAccess()) {
             path.setText("Storage access needed");
-            instruction.setText("Allow Sva to browse local files, or choose Other locations for a provider.");
+            instruction.setText("Allow jonbontv to browse local files, or choose Other locations for a provider.");
             row("Allow storage access", this::requestAccess);
             action.setEnabled(false);
             rows.getChildAt(0).requestFocus();

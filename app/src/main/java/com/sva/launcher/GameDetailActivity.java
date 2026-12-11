@@ -133,7 +133,7 @@ public final class GameDetailActivity extends Activity {
 
     private void remove() {
         Tr.attach(new AlertDialog.Builder(this).setTitle("Remove " + game.title + "?")
-                .setMessage("Sva's imported copy, artwork, and battery save will be deleted. Your original file will not be changed.")
+                .setMessage("jonbontv's imported copy, artwork, and battery save will be deleted. Your original file will not be changed.")
                 .setPositiveButton("Remove", (d, w) -> { try { repository.remove(id); finish(); } catch (Exception e) { Tr.toast(this, "Could not remove game.", Toast.LENGTH_LONG).show(); } })
                 .setNegativeButton("Cancel", null).show());
     }

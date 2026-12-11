@@ -2629,7 +2629,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         try {
             startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
         } catch (android.content.ActivityNotFoundException missing) {
-            Tr.toast(this, "Open Android Settings and allow Sva Now Playing notification access.",
+            Tr.toast(this, "Open Android Settings and allow jonbontv Now Playing notification access.",
                     Toast.LENGTH_LONG).show();
         }
     }
@@ -2988,7 +2988,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         preferences.edit().putLong("updatePromptedAt", System.currentTimeMillis()).apply();
         AlertDialog dialog = new AlertDialog.Builder(new android.view.ContextThemeWrapper(this,
                 LiquidTheme.alertDialogTheme(this)))
-                .setTitle("Actualización de Sva lista")
+                .setTitle("Actualización de jonbontv lista")
                 .setMessage("La versión " + versionName + " ya está descargada. Tus ajustes se conservan.\n\n"
                         + (changes == null || changes.isEmpty() ? "" : changes + "\n\n")
                         + "Si no la instalas ahora, te lo recordaremos más tarde; también está en Ajustes › Versión y actualizaciones.")
@@ -3001,7 +3001,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
 
     private void installDownloadedUpdate() {
         if (!Updater.canInstall(this)) {
-            Tr.toast(this, "Permite que Sva instale apps y vuelve a pulsar «Instalar ahora».", Toast.LENGTH_LONG).show();
+            Tr.toast(this, "Permite que jonbontv instale apps y vuelve a pulsar «Instalar ahora».", Toast.LENGTH_LONG).show();
             preferences.edit().remove("updatePromptedAt").apply();
             Updater.openInstallPermission(this);
             return;
@@ -4047,7 +4047,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                     "Reinicia el dispositivo cuando algo va lento o se queda colgado.", "FF9F1239", "FFF97316"};
             case "Android Settings": return new String[]{"Ajustes de Fire TV",
                     "Ajustes del sistema: pantalla, sonido, mandos, apps instaladas y cuenta.", "FF1F2937", "FF64748B"};
-            case "Launcher Settings": return new String[]{"Ajustes de Sva",
+            case "Launcher Settings": return new String[]{"Ajustes de jonbontv",
                     "Personaliza el inicio: apps, tiempo, idioma, canales, partidos y actualizaciones.", "FF5B21B6", "FFDB2777"};
             default: return new String[]{title, "", "FF1F2937", "FF475569"};
         }
@@ -4133,7 +4133,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                 .setMessage(isLauncherOverrideEnabled()
                         ? "Se abrirá el menú de apagado del sistema; elige «Reiniciar»."
                         : "Se abrirán los ajustes del dispositivo; entra en «Mi Fire TV › Reiniciar».\n\n"
-                        + "Con el servicio del botón Inicio activado (Ajustes › Botón Inicio), Sva abre directamente el menú de reinicio.")
+                        + "Con el servicio del botón Inicio activado (Ajustes › Botón Inicio), jonbontv abre directamente el menú de reinicio.")
                 .setPositiveButton("Continuar", (d, which) -> {
                     if (LauncherOverrideService.showPowerMenu()) return;
                     openDeviceSettingsForRestart();
@@ -4582,7 +4582,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         AlertDialog dialog = new AlertDialog.Builder(new android.view.ContextThemeWrapper(this,
                 LiquidTheme.alertDialogTheme(this)))
                 .setTitle(programme.title)
-                .setMessage(channel.name + "\n" + when + "\n\nReminders appear five minutes before the show while Sva is open.")
+                .setMessage(channel.name + "\n" + when + "\n\nReminders appear five minutes before the show while jonbontv is open.")
                 .setPositiveButton(saved ? "Remove reminder" : "Remind me", (ignored, which) -> {
                     if (saved) reminders.remove(reminder);
                     else if (!reminders.add(reminder)) {
@@ -5181,7 +5181,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                 "Playlist and programme guide", "Choose which channels appear in Live TV",
                 "Choose and order your home shortcuts", "Photo backdrop and wallpaper",
                 "Time and date on Home", "Default Widevine license settings",
-                "Open Sva when the TV Home button opens its built-in launcher",
+                "Open jonbontv when the TV Home button opens its built-in launcher",
                 "Save or restore launcher settings and channels", "Save videos and playlists in Saved",
                 "Show events from a public Google Calendar", "Choose when content updates automatically",
                 "Import and manage your local NES library", "Current conditions and a three-day forecast",
@@ -5229,8 +5229,8 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             LinearLayout shell = new LinearLayout(MainActivity.this);
             shell.setOrientation(LinearLayout.VERTICAL);
             shell.setPadding(dp(compactSettings ? 24 : 40), dp(20), dp(compactSettings ? 24 : 40), dp(24));
-            // Settings use a quiet, solid surface independently of the Home wallpaper.
-            shell.setBackgroundColor(SettingsUi.background(MainActivity.this));
+            // Settings sit on the Home wallpaper under an even veil, like the other inner screens.
+            shell.setBackground(LiquidTheme.pageBackdrop(MainActivity.this));
 
             // ── Header ────────────────────────────────────────────────────────────
             LinearLayout heading = new LinearLayout(MainActivity.this);
@@ -5240,7 +5240,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             headingCopy.setOrientation(LinearLayout.VERTICAL);
             headingCopy.setGravity(Gravity.CENTER_VERTICAL);
             heading.addView(headingCopy, new LinearLayout.LayoutParams(0, -2, 1));
-            TextView eyebrow = label("Sva Launcher", 14, SettingsUi.muted(MainActivity.this), false);
+            TextView eyebrow = label("jonbontv", 14, SettingsUi.muted(MainActivity.this), false);
 
             LinearLayout.LayoutParams eyeParams = new LinearLayout.LayoutParams(-2, -2);
             eyeParams.bottomMargin = dp(2);
@@ -5260,7 +5260,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
 
             // Fixed outer frame for navigation rail
             FrameLayout railFrame = new FrameLayout(MainActivity.this);
-            railFrame.setBackgroundColor(SettingsUi.background(MainActivity.this));
+            railFrame.setBackgroundColor(Color.TRANSPARENT);
 
             ScrollView railScroll = new ScrollView(MainActivity.this);
             railScroll.setFillViewport(true);
@@ -5339,7 +5339,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                 params.setMargins(0, 0, 0, dp(3));
                 rail.addView(tab, params);
             }
-            detail.setBackgroundColor(SettingsUi.background(MainActivity.this));
+            detail.setBackgroundColor(Color.TRANSPARENT);
             body.addView(detail, new LinearLayout.LayoutParams(0, -1, 1));
 
             dialog.setContentView(shell);
@@ -5666,12 +5666,12 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         private void renderGameSettings(LinearLayout page) {
             LinearLayout form = scrollForm(page);
             addFormSectionHeader(form, "Library");
-            addFormHint(form, "Sva supports user-provided .nes files only. Games are copied into private app storage; original files are never changed.");
+            addFormHint(form, "jonbontv supports user-provided .nes files only. Games are copied into private app storage; original files are never changed.");
             addFormButton(form, "Open game library and import", v -> openGameLibrary());
             addFormSectionHeader(form, "Controllers");
             addFormButton(form, "Configure game controllers", v -> startActivity(new Intent(MainActivity.this, ControllerSettingsActivity.class)));
-            addFormHint(form, "Nestopia UE is embedded in Sva. On a TV remote, use the arrow buttons to move, OK for A, and hold OK for Start. Gamepads are assigned to players one and two automatically. During play, Back opens Resume, Restart, and Exit.");
-            addFormHint(form, "Nestopia UE · GPL-2.0-or-later · Sva combined application GPLv3. Source: github.com/libretro/nestopia");
+            addFormHint(form, "Nestopia UE is embedded in jonbontv. On a TV remote, use the arrow buttons to move, OK for A, and hold OK for Start. Gamepads are assigned to players one and two automatically. During play, Back opens Resume, Restart, and Exit.");
+            addFormHint(form, "Nestopia UE · GPL-2.0-or-later · jonbontv combined application GPLv3. Source: github.com/libretro/nestopia");
         }
 
         private void renderNavigationSettings(LinearLayout page) {
@@ -5799,12 +5799,12 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             addFormSectionHeader(form, "Override status");
             boolean enabled = isLauncherOverrideEnabled();
             addFormHint(form, enabled
-                    ? "✓ Sva launcher override is enabled on this TV."
-                    : "✕ Sva launcher override is currently disabled.");
+                    ? "✓ jonbontv launcher override is enabled on this TV."
+                    : "✕ jonbontv launcher override is currently disabled.");
             if (isFireOs() && enabled) {
-                addFormHint(form, "Listo: al pulsar Home en el mando se abrirá Sva. Para desactivarlo:  ./firetv-optimizer.sh sva-inicio off");
+                addFormHint(form, "Listo: al pulsar Home en el mando se abrirá jonbontv. Para desactivarlo:  ./firetv-optimizer.sh sva-inicio off");
                 if (!LauncherOverrideService.instantHome(MainActivity.this)) {
-                    addFormHint(form, "Home puede tardar unos segundos en volver a Sva. Para que sea instantáneo, vuelve a ejecutar "
+                    addFormHint(form, "Home puede tardar unos segundos en volver a jonbontv. Para que sea instantáneo, vuelve a ejecutar "
                             + "./firetv-optimizer.sh sva-inicio  (o por ADB: adb shell settings put global alarm_manager_constants min_futurity=0)");
                 }
                 return;
@@ -5812,15 +5812,15 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             if (isFireOs()) {
                 // Fire OS hides third-party accessibility services and ignores HOME_SETTINGS, so the
                 // shortcuts below do nothing there; the service has to be enabled once over ADB.
-                addFormHint(form, "Fire TV oculta este ajuste: Accesibilidad no muestra Sva y no deja elegir otra app de inicio. "
+                addFormHint(form, "Fire TV oculta este ajuste: Accesibilidad no muestra jonbontv y no deja elegir otra app de inicio. "
                         + "Actívalo una vez desde un ordenador de tu red con ADB (Depuración ADB activada en Opciones para desarrolladores):");
                 addFormHint(form, "adb connect <IP-del-Fire-TV>\nadb shell settings put secure enabled_accessibility_services "
                         + "com.sva.launcher/com.sva.launcher.LauncherOverrideService\nadb shell settings put secure accessibility_enabled 1");
                 addFormHint(form, "Con el script firetv-optimizer basta con:  ./firetv-optimizer.sh sva-inicio\n"
-                        + "El inicio de Amazon sigue instalado; Sva solo se reabre encima al pulsar Home.");
+                        + "El inicio de Amazon sigue instalado; jonbontv solo se reabre encima al pulsar Home.");
                 return;
             }
-            addFormHint(form, "Some TVs keep their built-in launcher as Home even when another launcher is selected. Enable Sva Launcher in Android Accessibility settings to reopen Sva whenever the TV opens its built-in launcher.");
+            addFormHint(form, "Some TVs keep their built-in launcher as Home even when another launcher is selected. Enable jonbontv in Android Accessibility settings to reopen jonbontv whenever the TV opens its built-in launcher.");
             addFormSectionHeader(form, "Settings shortcuts");
             addFormButton(form, "Open Accessibility settings", v -> {
                 try {
@@ -5829,7 +5829,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                     Tr.toast(MainActivity.this, "Could not open Accessibility settings.", Toast.LENGTH_LONG).show();
                 }
             });
-            addFormButton(form, "Try setting Sva as the Home app", v -> {
+            addFormButton(form, "Try setting jonbontv as the Home app", v -> {
                 try {
                     startActivity(new Intent("android.settings.HOME_SETTINGS"));
                 } catch (Exception e) {
@@ -5847,7 +5847,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         private void renderAbout(LinearLayout page) {
             LinearLayout form = scrollForm(page);
             addFormSectionHeader(form, "Installed version");
-            addFormHint(form, "Sva " + Updater.installedName(MainActivity.this)
+            addFormHint(form, "jonbontv " + Updater.installedName(MainActivity.this)
                     + "  ·  build " + Updater.installedCode(MainActivity.this));
             addFormSectionHeader(form, "Updates");
             updateStatus = label(availableUpdate == null ? "Pulsa «Buscar actualización» para comprobar si hay una versión nueva."
@@ -5860,7 +5860,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                 if (updateBusy) return;
                 // Installing needs "install unknown apps" for Sva; send the viewer there first.
                 if (availableUpdate != null && !Updater.canInstall(MainActivity.this)) {
-                    setUpdateStatus("Permite que Sva instale apps (pantalla que se abre) y vuelve a pulsar el botón.");
+                    setUpdateStatus("Permite que jonbontv instale apps (pantalla que se abre) y vuelve a pulsar el botón.");
                     Updater.openInstallPermission(MainActivity.this);
                     return;
                 }
@@ -5900,8 +5900,8 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                     });
                 });
             });
-            addFormHint(form, "La primera vez, Fire TV pedirá permitir que Sva instale apps (Opciones para desarrolladores › "
-                    + "Instalar apps desconocidas › Sva). Tus ajustes se conservan al actualizar.");
+            addFormHint(form, "La primera vez, Fire TV pedirá permitir que jonbontv instale apps (Opciones para desarrolladores › "
+                    + "Instalar apps desconocidas › jonbontv). Tus ajustes se conservan al actualizar.");
             renderAdbSwitch(form);
         }
 
@@ -5909,7 +5909,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         private void renderAdbSwitch(LinearLayout form) {
             addFormSectionHeader(form, "Depuración ADB");
             if (!AdbSwitch.canChange(MainActivity.this)) {
-                addFormHint(form, "Para encender y apagar ADB desde aquí, Sva necesita un permiso que se concede una vez "
+                addFormHint(form, "Para encender y apagar ADB desde aquí, jonbontv necesita un permiso que se concede una vez "
                         + "desde el ordenador:  ./firetv-optimizer.sh sva-inicio");
                 return;
             }
@@ -5967,7 +5967,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         private void renderSchedules(LinearLayout page) {
             LinearLayout form = scrollForm(page);
             addFormSectionHeader(form, "Refresh intervals");
-            addFormHint(form, "Schedules run while Sva is open. Overdue content is checked when Home resumes; manual refresh buttons continue to work when automatic refresh is disabled.");
+            addFormHint(form, "Schedules run while jonbontv is open. Overdue content is checked when Home resumes; manual refresh buttons continue to work when automatic refresh is disabled.");
             addScheduleButton(form, "Photo slideshow", SchedulePreferences.SLIDESHOW,
                     SchedulePreferences.SLIDESHOW_VALUES, SchedulePreferences.DEFAULT_SLIDESHOW, true, false,
                     () -> {
@@ -5990,7 +5990,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                     SchedulePreferences.WEATHER_VALUES, SchedulePreferences.DEFAULT_WEATHER, false, true,
                     () -> { weatherRefreshedThisLaunch = false; maybeRefreshWeather(false); scheduleWeatherRefresh(); });
             addFormSectionHeader(form, "Defaults");
-            addFormHint(form, "Paused keeps the current photo visible. Every launch refreshes Google Photos or weather once when Sva starts.");
+            addFormHint(form, "Paused keeps the current photo visible. Every launch refreshes Google Photos or weather once when jonbontv starts.");
             addFormButton(form, "Restore schedule defaults", v -> {
                 preferences.edit()
                         .putLong(SchedulePreferences.SLIDESHOW, SchedulePreferences.DEFAULT_SLIDESHOW)
@@ -6293,7 +6293,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             calendarFeedback = label("", 14, SettingsUi.muted(MainActivity.this), false);
             calendarFeedback.setPadding(dp(2), dp(4), dp(2), dp(4));
             form.addView(calendarFeedback);
-            addFormHint(form, "The on-device schedule is checked when Sva opens. Change its automatic refresh cadence under Schedules. Events appear while active.");
+            addFormHint(form, "The on-device schedule is checked when jonbontv opens. Change its automatic refresh cadence under Schedules. Events appear while active.");
         }
 
         private String calendarSummaryText() {
@@ -6594,7 +6594,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             addFormButton(form, "Manage Now Playing access", v -> openMusicAccessSettings());
             // — Screensaver ————————————————————————————————————————————————————
             addFormSectionHeader(form, "Screensaver");
-            addFormButton(form, "Sva Memories · screensaver settings", v ->
+            addFormButton(form, "jonbontv Memories · screensaver settings", v ->
                     startActivity(new Intent(MainActivity.this, ScreensaverSettingsActivity.class)));
             // — Slideshow ——————————————————————————————————————————————————————
             addFormSectionHeader(form, "Slideshow");
@@ -6733,7 +6733,7 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             LinearLayout form = new LinearLayout(MainActivity.this);
             form.setOrientation(LinearLayout.VERTICAL);
             form.setPadding(dp(24), dp(8), dp(24), dp(4));
-            addFormHint(form, "Entra con tu cuenta de Stremio para ver en el inicio lo que tienes a medias. Sva solo guarda la sesión, no la contraseña.");
+            addFormHint(form, "Entra con tu cuenta de Stremio para ver en el inicio lo que tienes a medias. jonbontv solo guarda la sesión, no la contraseña.");
             EditText email = addInput(form, "Correo de Stremio", "tu@correo.com", preferences.getString(Stremio.PREF_EMAIL, ""), false);
             EditText password = addInput(form, "Contraseña", "", "", false);
             password.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);

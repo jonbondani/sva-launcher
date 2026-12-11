@@ -60,6 +60,8 @@ key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; shot 03-home-focus-fourth-tile
 key KEYCODE_DPAD_UP 1.5; shot 04-home-up
 key KEYCODE_DPAD_UP 1.5; shot 05-home-top
 key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; shot 06-top-right
+# The weather pill is focused here: its forecast sits on the Home wallpaper too.
+key KEYCODE_DPAD_CENTER 3; shot 06w-weather; key KEYCODE_BACK 2
 # Dock tabs, the shortcut preview panel and Sva's settings.
 key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_DOWN 1.5; shot 06b-dock-home
 key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_CENTER 3; shot 06c-tab-livetv
@@ -289,7 +291,7 @@ sleep 18
 echo "after opening Sva: $(bound)" >> "$OUT/home-crash.txt"
 adb shell settings get secure enabled_accessibility_services >> "$OUT/home-crash.txt"
 adb logcat -d | grep "SvaHomeRepair" | tail -8 >> "$OUT/home-crash.txt"
-case "$(bound)" in *"Sva Launcher"*) echo "REBOUND_OK" >> "$OUT/home-crash.txt" ;; *) echo "REBOUND_FAILED" >> "$OUT/home-crash.txt" ;; esac
+case "$(bound)" in *"jonbontv"*|*"LauncherOverrideService"*) echo "REBOUND_OK" >> "$OUT/home-crash.txt" ;; *) echo "REBOUND_FAILED" >> "$OUT/home-crash.txt" ;; esac
 adb shell dumpsys tv_input > "$OUT/tv_input.txt" 2>&1
 adb logcat -d | grep -vE "RuntimeInit|commands.input|Shutting down VM|default boot image|lock profiling" | tail -400 > "$OUT/log.txt"
 if [ "$(grep -c "FATAL EXCEPTION" "$OUT/log.txt")" -gt "$(grep -c "shell-induced crash" "$OUT/log.txt")" ]; then echo "CRASH" > "$OUT/CRASHED"; fi

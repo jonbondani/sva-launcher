@@ -45,7 +45,7 @@ Usa la tele un día o dos. Si todo va bien y quieres ir más lejos:
 
 No hace falta saber la IP: `buscar` (o la opción 0 del menú) escanea tu red local en el puerto ADB 5555, se conecta a cada aparato que responda y enseña su nombre y modelo (por ejemplo «Salón · Fire TV Stick 4K Max (2.ª gen.)»). La primera vez, cada tele pide permiso en pantalla. Las elegidas se recuerdan en `~/firetv-optimizer/teles.txt`. Si ya sabes la IP, `-d 192.168.1.19` delante de cualquier comando.
 
-Sin argumentos (`./firetv-optimizer.sh`), el script abre un **menú** ordenado por pasos (Mirar → Limpiar → Opcional, más Sva y Deshacer), con una línea explicando cada opción. Pulsa `?` para ver el orden recomendado y una explicación más larga. Desde el menú, «Instalar Sva» descarga sola la última versión. Con `./firetv-optimizer.sh ayuda` ves todos los comandos. Con `-n` simulas cualquier comando sin aplicar nada.
+Sin argumentos (`./firetv-optimizer.sh`), el script abre un **menú** ordenado por pasos (Mirar → Limpiar → Opcional, más jonbontv y Deshacer), con una línea explicando cada opción. Pulsa `?` para ver el orden recomendado y una explicación más larga. Desde el menú, «Instalar jonbontv» descarga sola la última versión. Con `./firetv-optimizer.sh ayuda` ves todos los comandos. Con `-n` simulas cualquier comando sin aplicar nada.
 
 ### Niveles
 
@@ -114,7 +114,7 @@ Estos ajustes van con tu cuenta de Amazon, así que se cambian aquí, en los men
 ## Limitaciones
 
 - **No puedo deshacer la actualización de la interfaz.** Fire OS no permite volver a una versión anterior.
-- **No se puede cambiar el launcher de verdad.** Amazon bloquea los launchers alternativos. Con Sva, `sva-inicio` hace que el botón Home la abra al instante encima del inicio de Amazon, que sigue instalado.
+- **No se puede cambiar el launcher de verdad.** Amazon bloquea los launchers alternativos. Con jonbontv, `sva-inicio` hace que el botón Home la abra al instante encima del inicio de Amazon, que sigue instalado.
 - Los nombres de paquete pueden cambiar entre versiones de Fire OS. El script **ignora** los que no existen en tu tele y no inventa nada. Si el informe de `auditar` muestra paquetes «sin clasificar» que te interesen, revísalos antes de desactivarlos con `desactivar <paquete>`.
 - Algunas actualizaciones de Fire OS reactivan paquetes. Basta con volver a ejecutar `aplicar`.
 
@@ -122,9 +122,9 @@ Estos ajustes van con tu cuenta de Amazon, así que se cambian aquí, en los men
 
 Cuando termines, **desactiva la Depuración ADB** en la tele. Mientras está activa, cualquier equipo de tu red puede pedir acceso.
 
-## Sva desde el ordenador
+## jonbontv desde el ordenador
 
-### Instalar o actualizar Sva
+### Instalar o actualizar jonbontv
 
 ```bash
 ./firetv-optimizer.sh -d <IP> instalar pruebas   # la última versión de pruebas (firetv-test)

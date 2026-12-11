@@ -26,7 +26,7 @@ public final class ScreensaverSettingsActivity extends Activity {
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-        LinearLayout shell = SettingsUi.page(this, "Screensaver", "Sva Memories · Personalize your idle screen", this::requestClose);
+        LinearLayout shell = SettingsUi.page(this, "Screensaver", "jonbontv Memories · Personalize your idle screen", this::requestClose);
         page = SettingsUi.scroll(shell);
         SettingsUi.heading(page, "Photo source");
         source = SettingsUi.text(this, "", 14, true); page.addView(source); updateSource();
@@ -73,11 +73,11 @@ public final class ScreensaverSettingsActivity extends Activity {
             idleOptions[i] = minutes == 0 ? "Off" : minutes + (minutes == 1 ? " minute" : " minutes");
             if (idle == minutes) selected = i;
         }
-        SettingsUi.add(page, SettingsUi.choice(this, "Start while Sva is idle", idleOptions, selected,
+        SettingsUi.add(page, SettingsUi.choice(this, "Start while jonbontv is idle", idleOptions, selected,
                 index -> prefs.edit().putInt(ScreensaverPreferences.IDLE, ScreensaverPreferences.IDLE_MINUTES[index]).apply()));
-        SettingsUi.hint(page, "Runs while Sva is open. Playback and settings stay uninterrupted.");
+        SettingsUi.hint(page, "Runs while jonbontv is open. Playback and settings stay uninterrupted.");
         SettingsUi.add(page, SettingsUi.action(this, "Choose in Android TV settings", this::openScreensaverSettings));
-        SettingsUi.hint(page, "Choose Sva Memories in Android TV settings for a system-wide screensaver. Previously downloaded photos work offline.");
+        SettingsUi.hint(page, "Choose jonbontv Memories in Android TV settings for a system-wide screensaver. Previously downloaded photos work offline.");
         LinearLayout footer = new LinearLayout(this);
         Button save = SettingsUi.action(this, "Save changes", this::save);
         save.setTextColor(LiquidTheme.accent(this));
@@ -137,7 +137,7 @@ public final class ScreensaverSettingsActivity extends Activity {
         try {
             startActivity(new Intent(Settings.ACTION_SETTINGS));
         } catch (Exception unavailable) {
-            feedback.setText("This TV restricts system screensaver settings. Use Start while Sva is idle above, or open the TV's Screensaver / Ambient mode settings.");
+            feedback.setText("This TV restricts system screensaver settings. Use Start while jonbontv is idle above, or open the TV's Screensaver / Ambient mode settings.");
         }
     }
     private boolean save() {

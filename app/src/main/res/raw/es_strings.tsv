@@ -32,7 +32,7 @@ Could not save title.	No se pudo guardar el título.
 Cancel	Cancelar
 Could not save artwork.	No se pudo guardar la carátula.
 Remove 	¿Quitar 
-Sva's imported copy, artwork, and battery save will be deleted. Your original file will not be changed.	Se eliminarán la copia importada en Sva, la carátula y la partida guardada. Tu archivo original no se modificará.
+jonbontv's imported copy, artwork, and battery save will be deleted. Your original file will not be changed.	Se eliminarán la copia importada en jonbontv, la carátula y la partida guardada. Tu archivo original no se modificará.
 Could not remove game.	No se pudo quitar el juego.
 Games	Juegos
 Add files	Añadir archivos
@@ -43,7 +43,7 @@ Importing games…	Importando juegos…
 This game could not be started.	No se pudo iniciar este juego.
 Resume	Reanudar
 Restart	Reiniciar
-Exit to Sva	Salir a Sva
+Exit to jonbontv	Salir a jonbontv
  added · 	 añadidos · 
  duplicate	 duplicado
  skipped	 omitidos
@@ -142,7 +142,7 @@ Lunar illumination  ·  	Iluminación lunar  ·
 All day	Todo el día
 Playing on your TV	Reproduciendo en tu TV
 Resume playback	Reanudar reproducción
-Open Android Settings and allow Sva Now Playing notification access.	Abre los Ajustes de Android y permite el acceso a notificaciones de Sva Now Playing.
+Open Android Settings and allow jonbontv Now Playing notification access.	Abre los Ajustes de Android y permite el acceso a notificaciones de jonbontv Now Playing.
 Weather not set	Sin ubicación
 Refresh in Settings	Actualiza en Ajustes
 Configure in Settings	Ve a Ajustes
@@ -182,7 +182,7 @@ All channels are hidden. Restore channels in Settings.	Todos los canales están 
 TV guide  ·  	Guía de TV  ·  
 Expand TV guide	Expandir guía de TV
 Collapse TV guide	Contraer guía de TV
-\n\nReminders appear five minutes before the show while Sva is open.	\n\nLos recordatorios aparecen cinco minutos antes del programa mientras Sva está abierto.
+\n\nReminders appear five minutes before the show while jonbontv is open.	\n\nLos recordatorios aparecen cinco minutos antes del programa mientras jonbontv está abierto.
 Remove reminder	Quitar recordatorio
 Remind me	Recordármelo
 This programme has already started.	Este programa ya ha empezado.
@@ -218,7 +218,7 @@ Choose and order your home shortcuts	Elige y ordena tus accesos de Inicio
 Photo backdrop and wallpaper	Fondo de fotos y fondo de pantalla
 Time and date on Home	Hora y fecha en Inicio
 Default Widevine license settings	Ajustes de licencia Widevine predeterminados
-Open Sva when the TV Home button opens its built-in launcher	Abrir Sva cuando el botón Inicio abra el launcher de la TV
+Open jonbontv when the TV Home button opens its built-in launcher	Abrir jonbontv cuando el botón Inicio abra el launcher de la TV
 Save or restore launcher settings and channels	Guarda o restaura los ajustes y canales
 Save videos and playlists in Saved	Guarda vídeos y listas en Guardados
 Show events from a public Google Calendar	Muestra eventos de un Google Calendar público
@@ -232,12 +232,12 @@ Playlist, DRM, or calendar changes have not been saved.	Los cambios de lista, DR
 Discard	Descartar
 Keep editing	Seguir editando
 Library	Biblioteca
-Sva supports user-provided .nes files only. Games are copied into private app storage; original files are never changed.	Sva solo admite archivos .nes propios. Los juegos se copian al almacenamiento privado de la app; los archivos originales nunca se modifican.
+jonbontv supports user-provided .nes files only. Games are copied into private app storage; original files are never changed.	jonbontv solo admite archivos .nes propios. Los juegos se copian al almacenamiento privado de la app; los archivos originales nunca se modifican.
 Open game library and import	Abrir biblioteca de juegos e importar
 Controllers	Mandos
 Configure game controllers	Configurar mandos de juego
-Nestopia UE is embedded in Sva. On a TV remote, use the arrow buttons to move, OK for A, and hold OK for Start. Gamepads are assigned to players one and two automatically. During play, Back opens Resume, Restart, and Exit.	Nestopia UE está integrado en Sva. Con el mando de la TV, usa las flechas para moverte, OK para A y mantén OK para Start. Los mandos de juego se asignan automáticamente a los jugadores uno y dos. Durante la partida, Atrás abre Reanudar, Reiniciar y Salir.
-Nestopia UE · GPL-2.0-or-later · Sva combined application GPLv3. Source: github.com/libretro/nestopia	Nestopia UE · GPL-2.0-or-later · Aplicación combinada Sva GPLv3. Código fuente: github.com/libretro/nestopia
+Nestopia UE is embedded in jonbontv. On a TV remote, use the arrow buttons to move, OK for A, and hold OK for Start. Gamepads are assigned to players one and two automatically. During play, Back opens Resume, Restart, and Exit.	Nestopia UE está integrado en jonbontv. Con el mando de la TV, usa las flechas para moverte, OK para A y mantén OK para Start. Los mandos de juego se asignan automáticamente a los jugadores uno y dos. Durante la partida, Atrás abre Reanudar, Reiniciar y Salir.
+Nestopia UE · GPL-2.0-or-later · jonbontv combined application GPLv3. Source: github.com/libretro/nestopia	Nestopia UE · GPL-2.0-or-later · Aplicación combinada jonbontv GPLv3. Código fuente: github.com/libretro/nestopia
 Visible categories	Categorías visibles
 Choose which categories appear in the navigation bar. Your games and calendar data stay saved.	Elige qué categorías aparecen en la barra de navegación. Tus juegos y datos del calendario se conservan.
 Show Live TV in navigation	Mostrar TV en directo en la navegación
@@ -272,13 +272,13 @@ Refresh now	Actualizar ahora
 Choose a location first.	Elige primero una ubicación.
 Weather by Open-Meteo · Locations by GeoNames · Device location requested only on setup or manual refresh.	Tiempo de Open-Meteo · Ubicaciones de GeoNames · La ubicación del dispositivo solo se solicita al configurar o actualizar manualmente.
 Override status	Estado de la sustitución
-✓ Sva launcher override is enabled on this TV.	✓ La sustitución del launcher por Sva está activada en esta TV.
-✕ Sva launcher override is currently disabled.	✕ La sustitución del launcher por Sva está desactivada.
-Some TVs keep their built-in launcher as Home even when another launcher is selected. Enable Sva Launcher in Android Accessibility settings to reopen Sva whenever the TV opens its built-in launcher.	Algunas TV mantienen su launcher integrado como Inicio aunque se elija otro. Activa Sva Launcher en los ajustes de Accesibilidad de Android para reabrir Sva cada vez que la TV abra su launcher integrado.
+✓ jonbontv launcher override is enabled on this TV.	✓ La sustitución del launcher por jonbontv está activada en esta TV.
+✕ jonbontv launcher override is currently disabled.	✕ La sustitución del launcher por jonbontv está desactivada.
+Some TVs keep their built-in launcher as Home even when another launcher is selected. Enable jonbontv in Android Accessibility settings to reopen jonbontv whenever the TV opens its built-in launcher.	Algunas TV mantienen su launcher integrado como Inicio aunque se elija otro. Activa jonbontv en los ajustes de Accesibilidad de Android para reabrir jonbontv cada vez que la TV abra su launcher integrado.
 Settings shortcuts	Accesos a ajustes
 Open Accessibility settings	Abrir ajustes de Accesibilidad
 Could not open Accessibility settings.	No se pudieron abrir los ajustes de Accesibilidad.
-Try setting Sva as the Home app	Intentar poner Sva como app de inicio
+Try setting jonbontv as the Home app	Intentar poner jonbontv como app de inicio
 Could not open Home settings.	No se pudieron abrir los ajustes de inicio.
 Create backup	Crear copia de seguridad
 Create a JSON backup of launcher settings, app and channel choices, IPTV and DRM details, and saved channels.	Crea una copia de seguridad JSON con los ajustes del launcher, apps y canales elegidos, datos de IPTV y DRM, y canales guardados.
@@ -286,14 +286,14 @@ Create backup file	Crear archivo de copia
 Restore from backup	Restaurar copia de seguridad
 Restoring replaces the current launcher settings and saved channel cache. Keep backup files private.	Al restaurar se sustituyen los ajustes actuales y la caché de canales guardada. Mantén privados los archivos de copia.
 Refresh intervals	Intervalos de actualización
-Schedules run while Sva is open. Overdue content is checked when Home resumes; manual refresh buttons continue to work when automatic refresh is disabled.	Las actualizaciones se ejecutan mientras Sva está abierto. El contenido pendiente se comprueba al volver a Inicio; los botones de actualización manual siguen funcionando aunque la automática esté desactivada.
+Schedules run while jonbontv is open. Overdue content is checked when Home resumes; manual refresh buttons continue to work when automatic refresh is disabled.	Las actualizaciones se ejecutan mientras jonbontv está abierto. El contenido pendiente se comprueba al volver a Inicio; los botones de actualización manual siguen funcionando aunque la automática esté desactivada.
 Photo slideshow	Presentación de fotos
 IPTV playlist	Lista IPTV
 Programme guide	Guía de programación
 Public calendar	Calendario público
 Google Photos album	Álbum de Google Photos
 Defaults	Valores predeterminados
-Paused keeps the current photo visible. Every launch refreshes Google Photos or weather once when Sva starts.	En pausa se mantiene la foto actual. Cada inicio actualiza Google Photos o el tiempo una vez al abrir Sva.
+Paused keeps the current photo visible. Every launch refreshes Google Photos or weather once when jonbontv starts.	En pausa se mantiene la foto actual. Cada inicio actualiza Google Photos o el tiempo una vez al abrir jonbontv.
 Restore schedule defaults	Restablecer valores predeterminados
 Paste a public YouTube video or playlist link to add a card to Saved. Add an optional title; the full artwork thumbnail stays visible on the card.	Pega el enlace de un vídeo o lista pública de YouTube para añadir una tarjeta a Guardados. Añade un título opcional; la miniatura completa se ve en la tarjeta.
 Video or playlist link	Enlace de vídeo o lista
@@ -332,7 +332,7 @@ Refreshing public calendar…	Actualizando calendario público…
 Refresh saved calendar now	Actualizar calendario guardado
 Save the calendar URL before refreshing.	Guarda la URL del calendario antes de actualizar.
 Add a public calendar URL first.	Añade primero la URL de un calendario público.
-The on-device schedule is checked when Sva opens. Change its automatic refresh cadence under Schedules. Events appear while active.	El calendario guardado se comprueba al abrir Sva. Cambia su frecuencia de actualización en Actualizaciones. Los eventos aparecen mientras están activos.
+The on-device schedule is checked when jonbontv opens. Change its automatic refresh cadence under Schedules. Events appear while active.	El calendario guardado se comprueba al abrir jonbontv. Cambia su frecuencia de actualización en Actualizaciones. Los eventos aparecen mientras están activos.
 Not refreshed yet	Aún no actualizado
 Updated 	Actualizado el 
 Public calendar cache · 	Caché del calendario público · 
@@ -369,7 +369,7 @@ Now Playing	Reproduciendo ahora
 Appears on Home only while media is playing. Allow notification access to show playback from other apps.	Aparece en Inicio solo mientras se reproduce contenido. Permite el acceso a notificaciones para mostrar lo que suena en otras apps.
 Manage Now Playing access	Gestionar acceso de Reproduciendo ahora
 Screensaver	Salvapantallas
-Sva Memories · screensaver settings	Sva Memories · ajustes del salvapantallas
+jonbontv Memories · screensaver settings	jonbontv Memories · ajustes del salvapantallas
 Slideshow	Presentación
 A photo folder or Google Photos album plays as a slideshow. It takes priority over a single wallpaper.	Una carpeta de fotos o un álbum de Google Photos se muestra como presentación. Tiene prioridad sobre un fondo único.
 Photo folder · 	Carpeta de fotos · 
@@ -451,7 +451,7 @@ Translucent planes, emerald light ribbons and a luminous photographic centrepiec
 Monochrome photography revealed through broad, moving vertical panels.	Fotografía en blanco y negro revelada a través de amplios paneles verticales en movimiento.
 Warm textured paper, photographic keepsakes and delicate route lines.	Papel cálido con textura, recuerdos fotográficos y delicadas líneas de ruta.
 Different album photographs woven into a slowly changing asymmetric grid.	Distintas fotos del álbum entretejidas en una cuadrícula asimétrica que cambia lentamente.
-Sva Memories · Personalize your idle screen	Sva Memories · Personaliza tu pantalla en reposo
+jonbontv Memories · Personalize your idle screen	jonbontv Memories · Personaliza tu pantalla en reposo
 Photo source	Origen de las fotos
 Leave empty to follow the Home album. Use an album shared with anyone who has the link.	Déjalo vacío para usar el álbum de Inicio. Usa un álbum compartido con cualquiera que tenga el enlace.
 Use Home album	Usar álbum de Inicio
@@ -463,14 +463,14 @@ Overlays	Superposiciones
 Weather and events use your Home location and calendar.	El tiempo y los eventos usan tu ubicación y calendario de Inicio.
 Activation	Activación
 Off	Desactivado
-Start while Sva is idle	Iniciar con Sva inactivo
-Runs while Sva is open. Playback and settings stay uninterrupted.	Funciona mientras Sva está abierto. No interrumpe la reproducción ni los ajustes.
+Start while jonbontv is idle	Iniciar con jonbontv inactivo
+Runs while jonbontv is open. Playback and settings stay uninterrupted.	Funciona mientras jonbontv está abierto. No interrumpe la reproducción ni los ajustes.
 Choose in Android TV settings	Elegir en ajustes de Android TV
-Choose Sva Memories in Android TV settings for a system-wide screensaver. Previously downloaded photos work offline.	Elige Sva Memories en los ajustes de Android TV para usarlo como salvapantallas del sistema. Las fotos ya descargadas funcionan sin conexión.
+Choose jonbontv Memories in Android TV settings for a system-wide screensaver. Previously downloaded photos work offline.	Elige jonbontv Memories en los ajustes de Android TV para usarlo como salvapantallas del sistema. Las fotos ya descargadas funcionan sin conexión.
 Preview	Vista previa
 Save screensaver changes?	¿Guardar cambios del salvapantallas?
 Your album and caption have unsaved changes.	Tu álbum y pie de foto tienen cambios sin guardar.
-This TV restricts system screensaver settings. Use Start while Sva is idle above, or open the TV's Screensaver / Ambient mode settings.	Esta TV restringe los ajustes del salvapantallas del sistema. Usa Iniciar con Sva inactivo (arriba) o abre los ajustes de Salvapantallas / Modo ambiente de la TV.
+This TV restricts system screensaver settings. Use Start while jonbontv is idle above, or open the TV's Screensaver / Ambient mode settings.	Esta TV restringe los ajustes del salvapantallas del sistema. Usa Iniciar con jonbontv inactivo (arriba) o abre los ajustes de Salvapantallas / Modo ambiente de la TV.
 Enter a Google Photos shared album link, or leave empty to use Home.	Introduce el enlace de un álbum compartido de Google Photos o déjalo vacío para usar el de Inicio.
 Saved.	Guardado.
 Add an album on Home or paste a separate album above.	Añade un álbum en Inicio o pega otro álbum arriba.
@@ -505,7 +505,7 @@ Restore backup	Restaurar copia
 Save backup	Guardar copia
 Storage settings are unavailable.	Los ajustes de almacenamiento no están disponibles.
 Storage access needed	Se necesita acceso al almacenamiento
-Allow Sva to browse local files, or choose Other locations for a provider.	Permite que Sva explore los archivos locales o elige Otras ubicaciones para usar un proveedor.
+Allow jonbontv to browse local files, or choose Other locations for a provider.	Permite que jonbontv explore los archivos locales o elige Otras ubicaciones para usar un proveedor.
 Allow storage access	Permitir acceso al almacenamiento
 Storage locations	Ubicaciones de almacenamiento
 Choose internal storage or a connected USB drive.	Elige el almacenamiento interno o una unidad USB conectada.

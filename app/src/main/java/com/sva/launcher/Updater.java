@@ -238,7 +238,7 @@ final class Updater {
             String message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
             String text = status == PackageInstaller.STATUS_FAILURE_CONFLICT
                     || (message != null && message.contains("signatures"))
-                    ? "No se pudo actualizar: esta versión está firmada con otra clave. Desinstala Sva e instálala de nuevo una vez."
+                    ? "No se pudo actualizar: esta versión está firmada con otra clave. Desinstala jonbontv e instálala de nuevo una vez."
                     : "No se pudo actualizar" + (message == null ? "." : ": " + message);
             Tr.toast(context, text, android.widget.Toast.LENGTH_LONG).show();
         }

@@ -72,5 +72,5 @@ jobs:
           gh release delete firetv-latest --yes --cleanup-tag || true
           gh release create firetv-latest sva-firetv.apk version.json \
             --prerelease --target "$GITHUB_SHA" \
-            --title "Sva para Fire TV ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
+            --title "jonbontv para Fire TV ($(date -u +%Y-%m-%d) · ${GITHUB_SHA::7})" \
             --notes "APK de pruebas para Fire TV generado automáticamente desde la rama firetv."

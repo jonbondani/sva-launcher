@@ -70,7 +70,7 @@ public final class LauncherOverrideService extends AccessibilityService {
         sawWindowSinceConnect = false;
         handler.postDelayed(() -> {
             if (catchUpAtConnect(SystemClock.elapsedRealtime(), sawWindowSinceConnect, CrashWatch.tooManyCrashes(this))) {
-                android.util.Log.i("SvaHomeOverride", "boot catch-up: opening Sva");
+                android.util.Log.i("SvaHomeOverride", "boot catch-up: opening jonbontv");
                 lastReopenAt = SystemClock.uptimeMillis();
                 reopen();
             }

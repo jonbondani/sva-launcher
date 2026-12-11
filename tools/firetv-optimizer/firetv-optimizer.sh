@@ -13,7 +13,7 @@
 # =============================================================================
 set -u
 
-VERSION="1.13.0"
+VERSION="1.13.1"
 BASE_DIR="${FTVO_HOME:-$HOME/firetv-optimizer}"
 BACKUP_DIR="$BASE_DIR/copias"
 ADB="${ADB:-adb}"
@@ -1008,7 +1008,7 @@ cmd_reiniciar() {
 }
 
 # --------------------------------------------------------------------------
-# Sva Launcher (fork con soporte Fire OS y partidos)
+# jonbontv (fork con soporte Fire OS y partidos)
 # --------------------------------------------------------------------------
 SVA_PKG="com.sva.launcher"
 SVA_SERVICE="com.sva.launcher/com.sva.launcher.LauncherOverrideService"
@@ -1017,18 +1017,18 @@ SVA_TEST_APK_URL="${SVA_TEST_APK_URL:-https://github.com/jonbondani/sva-launcher
 
 need_sva() {
   dsh pm list packages "$SVA_PKG" | grep -qx "package:$SVA_PKG" \
-    || die "Sva Launcher no está instalado. Instálalo con:  ./firetv-optimizer.sh instalar <archivo.apk>"
+    || die "jonbontv no está instalado. Instálalo con:  ./firetv-optimizer.sh instalar <archivo.apk>"
 }
 
 cmd_instalar() {
   local apk="${1:-}" url="" what=""
   case "$apk" in
-    ""|estable|stable)   url="$SVA_APK_URL"; what="la última Sva estable"; apk="sva-firetv.apk" ;;
-    pruebas|test|prueba) url="$SVA_TEST_APK_URL"; what="la última Sva de pruebas"; apk="sva-firetv-test.apk" ;;
+    ""|estable|stable)   url="$SVA_APK_URL"; what="la última versión estable de jonbontv"; apk="sva-firetv.apk" ;;
+    pruebas|test|prueba) url="$SVA_TEST_APK_URL"; what="la última versión de pruebas de jonbontv"; apk="sva-firetv-test.apk" ;;
   esac
   if [ -n "$url" ]; then
     # Sin archivo: descarga la versión publicada en GitHub (estable o de pruebas).
-    command -v curl >/dev/null 2>&1 || die "Falta curl para descargar Sva."
+    command -v curl >/dev/null 2>&1 || die "Falta curl para descargar jonbontv."
     mkdir -p "$BASE_DIR"; apk="$BASE_DIR/$apk"
     info "Descargando ${what}…"
     curl -fL --progress-bar -o "$apk.part" "$url" || { rm -f "$apk.part"; die "No se pudo descargar $url"; }
@@ -1045,47 +1045,47 @@ cmd_instalar() {
     *Success*) ok "Instalado."
       if [ "$had_home" = 1 ]; then
         if dsh settings get secure enabled_accessibility_services | grep -q "$SVA_SERVICE"; then
-          ok "El botón Home sigue abriendo Sva."
+          ok "El botón Home sigue abriendo jonbontv."
         else
-          info "La actualización quitó el permiso de accesibilidad de Sva: lo repongo."
+          info "La actualización quitó el permiso de accesibilidad de jonbontv: lo repongo."
         fi
-        # Siempre: repone lo que falte y da a Sva el permiso para repararse sola en adelante.
+        # Siempre: repone lo que falte y da a jonbontv el permiso para repararse sola en adelante.
         cmd_sva_inicio on
         sva_comprobar_home
         return
       fi ;;
     *INSTALL_FAILED_UPDATE_INCOMPATIBLE*)
-      die "Ya hay una versión de Sva firmada con otra clave. Desinstálala primero:  adb -s $TARGET uninstall $SVA_PKG" ;;
+      die "Ya hay una versión de jonbontv firmada con otra clave. Desinstálala primero:  adb -s $TARGET uninstall $SVA_PKG" ;;
     *INSTALL_FAILED_OLDER_SDK*)
-      die "Esta tele/stick tiene un Android demasiado antiguo para Sva (necesita Android 8 o superior)." ;;
+      die "Esta tele/stick tiene un Android demasiado antiguo para jonbontv (necesita Android 8 o superior)." ;;
     *) die "No se pudo instalar: $out" ;;
   esac
-  info "Para que el botón Home abra Sva:  ./firetv-optimizer.sh sva-inicio"
+  info "Para que el botón Home abra jonbontv:  ./firetv-optimizer.sh sva-inicio"
 }
 
-# Tras actualizar, Fire OS a veces deja el servicio de Sva activado pero sin enlazar: el botón
-# Home no responde hasta reiniciar. Se abre Sva, se mira si el servicio está enlazado y, si no,
+# Tras actualizar, Fire OS a veces deja el servicio de jonbontv activado pero sin enlazar: el botón
+# Home no responde hasta reiniciar. Se abre jonbontv, se mira si el servicio está enlazado y, si no,
 # se reinicia el aparato (FIRETV_NO_REBOOT=1 lo evita).
 sva_home_enlazado() {
   dsh dumpsys accessibility 2>/dev/null | tr -d '\r' | grep -i 'bound services' \
-    | grep -qiE 'LauncherOverrideService|Sva'
+    | grep -qiE 'LauncherOverrideService|jonbontv|Sva'
 }
 sva_comprobar_home() {
   dsh am start -n "$SVA_PKG/.MainActivity" >/dev/null 2>&1 || true
   local i
   for i in 1 2 3 4 5; do
-    if sva_home_enlazado; then ok "Comprobado: el botón Home abre Sva."; return 0; fi
+    if sva_home_enlazado; then ok "Comprobado: el botón Home abre jonbontv."; return 0; fi
     sleep 1
   done
   if [ "${FIRETV_NO_REBOOT:-0}" = 1 ]; then
     warn "El botón Home no responderá hasta que reinicies:  ./firetv-optimizer.sh reiniciar"
     return 0
   fi
-  info "Fire OS no ha enganchado aún el botón Home de Sva: reinicio para que lo haga."
-  adb_s reboot && ok "Reiniciando. En ~1 minuto Sva arrancará sola."
+  info "Fire OS no ha enganchado aún el botón Home de jonbontv: reinicio para que lo haga."
+  adb_s reboot && ok "Reiniciando. En ~1 minuto jonbontv arrancará sola."
 }
 
-# Home instantáneo: Sva se reabre con una alarma del sistema; con min_futurity=0 salta
+# Home instantáneo: jonbontv se reabre con una alarma del sistema; con min_futurity=0 salta
 # al momento en vez de tras ~5 s. Se respeta cualquier otra constante que ya hubiera.
 set_min_futurity() {
   local cur; cur=$(dsh settings get global alarm_manager_constants)
@@ -1104,7 +1104,7 @@ cmd_sva_inicio() {
   local others; others=$(printf '%s' "$current" | tr ':' '\n' | grep -v "^$SVA_SERVICE$" | grep . | paste -sd: -)
   if [ "$mode" = "off" ]; then
     set_min_futurity off
-    # Sin este permiso Sva no puede volver a activarse sola.
+    # Sin este permiso jonbontv no puede volver a activarse sola.
     dsh pm revoke "$SVA_PKG" android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 || true
     if [ -n "$others" ]; then dsh settings put secure enabled_accessibility_services "$others" >/dev/null
     else dsh settings delete secure enabled_accessibility_services >/dev/null; fi
@@ -1115,20 +1115,20 @@ cmd_sva_inicio() {
   dsh settings put secure enabled_accessibility_services "$value" >/dev/null
   dsh settings put secure accessibility_enabled 1 >/dev/null
   set_min_futurity on
-  # Permite a Sva reponer el botón Home si una actualización o un cierre forzado lo quita
+  # Permite a jonbontv reponer el botón Home si una actualización o un cierre forzado lo quita
   # (solo si lo tenías activado; si lo desactivas tú, se queda desactivado).
   if dsh pm grant "$SVA_PKG" android.permission.WRITE_SECURE_SETTINGS 2>&1 | grep -qi "exception\|error"; then
-    warn "Esta versión de Sva no puede repararse sola (actualízala). El botón Home funciona igual."
+    warn "Esta versión de jonbontv no puede repararse sola (actualízala). El botón Home funciona igual."
   fi
   if dsh settings get secure enabled_accessibility_services | grep -q "$SVA_SERVICE"; then
-    ok "Activado: al pulsar Home se abrirá Sva (el inicio de Amazon sigue instalado y activo)."
+    ok "Activado: al pulsar Home se abrirá jonbontv (el inicio de Amazon sigue instalado y activo)."
     info "Para deshacerlo:  ./firetv-optimizer.sh sva-inicio off"
   else
-    warn "Fire OS no aceptó el cambio. Actívalo a mano en Configuración › Accesibilidad si aparece Sva."
+    warn "Fire OS no aceptó el cambio. Actívalo a mano en Configuración › Accesibilidad si aparece jonbontv."
   fi
 }
 
-# Enlaces privados (lista M3U, calendario): van directos a Sva en la tele y se confirman en pantalla.
+# Enlaces privados (lista M3U, calendario): van directos a jonbontv en la tele y se confirman en pantalla.
 # No se guardan en este Mac ni en ningún repositorio.
 sva_enviar() {   # $1 = extra, $2 = enlace, [$3 = extra, $4 = enlace]
   case "$2${4:-}" in *"'"*) die "El enlace no puede llevar comillas simples." ;; esac
@@ -1234,15 +1234,15 @@ ${C_BOLD}Comandos${C_0}
   restaurar-todo       Reactiva TODOS los paquetes de Amazon desactivados
   reiniciar            Reinicia la tele
 
-${C_BOLD}Sva Launcher${C_0}
-  instalar [pruebas|apk]         Instala o actualiza Sva: sin nada, la última estable; "pruebas", la de
+${C_BOLD}jonbontv${C_0}
+  instalar [pruebas|apk]         Instala o actualiza jonbontv: sin nada, la última estable; "pruebas", la de
                                  pruebas; o un archivo .apk. Repone el botón Home y reinicia
-  sva-inicio [off]               El botón Home abre Sva al instante (off = vuelve el de Amazon)
+  sva-inicio [off]               El botón Home abre jonbontv al instante (off = vuelve el de Amazon)
   sva-equipo "Nombre" <enlace>   Añade o cambia el calendario iCal de un equipo
   sva-quitar-equipo "Nombre"     Quita un equipo de los partidos
-  sva-lista <m3u> [guía]         Manda a Sva una lista de canales M3U (y su guía); se confirma en la tele
-  sva-calendario <ical>          Manda a Sva tu calendario de Google (dirección iCal); se confirma en la tele
-  sva-tema <tema>                Tema de Sva: auto (según la fecha), otoño, halloween, navidad, invierno,
+  sva-lista <m3u> [guía]         Manda a jonbontv una lista de canales M3U (y su guía); se confirma en la tele
+  sva-calendario <ical>          Manda a jonbontv tu calendario de Google (dirección iCal); se confirma en la tele
+  sva-tema <tema>                Tema de jonbontv: auto (según la fecha), otoño, halloween, navidad, invierno,
                                  primavera, verano o clasico
 
 ${C_BOLD}Opciones${C_0}
@@ -1271,7 +1271,7 @@ ${C_BOLD}Orden recomendado${C_0}
   2. Limpia: Nivel seguro → Privacidad → Blindar → Animaciones → Reiniciar.
      Cada paso enseña lo que va a hacer y pide confirmación antes.
   3. Usa la tele un día o dos. Si todo va bien y quieres más, Nivel moderado.
-  4. Sva: Instalar y después «Home abre Sva». Puedes hacerlo en cualquier momento.
+  4. jonbontv: Instalar y después «Home abre jonbontv». Puedes hacerlo en cualquier momento.
   Si algo va raro: Deshacer la última tanda (repítelo para ir hacia atrás).
 
 ${C_BOLD}Qué hace cada opción${C_0}
@@ -1297,8 +1297,8 @@ ${C_BOLD}Qué hace cada opción${C_0}
   Bloquear OTA    Desactiva las actualizaciones del sistema. No recomendado: pierdes parches.
   Liberar memoria Cierra procesos en segundo plano. Es puntual, vuelven a arrancar.
   Explorar flags  Informe de ajustes ocultos, HDR, códecs y modos de pantalla. Solo lee.
-  Instalar Sva    Descarga la última Sva de GitHub (o usa un APK tuyo) y la instala.
-  Home abre Sva   El botón Home del mando abre Sva al instante. Amazon sigue instalado.
+  Instalar jonbontv    Descarga la última jonbontv de GitHub (o usa un APK tuyo) y la instala.
+  Home abre jonbontv   El botón Home del mando abre jonbontv al instante. Amazon sigue instalado.
   Home de Amazon  Deshace lo anterior.
   Deshacer        Revierte la última tanda guardada (apps, ajustes y permisos).
   Reactivar todo  Reactiva todas las apps de Amazon desactivadas, sean de la tanda que sean.
@@ -1332,8 +1332,8 @@ cmd_menu() {
     menu_line e "Explorar flags"  "Ajustes ocultos, HDR, códecs, modos de pantalla (solo lee)"
     menu_line o "Bloquear OTA"    "Sin actualizaciones del sistema. No recomendado"
     menu_head "SVA LAUNCHER" ""
-    menu_line i "Instalar Sva"    "Descarga e instala la última versión"
-    menu_line h "Home abre Sva"   "El botón Home abre Sva al instante"
+    menu_line i "Instalar jonbontv"    "Descarga e instala la última versión"
+    menu_line h "Home abre jonbontv"   "El botón Home abre jonbontv al instante"
     menu_line a "Home de Amazon"  "El botón Home vuelve al inicio de Amazon"
     menu_head "DESHACER" ""
     menu_line u "Deshacer"        "Revierte la última tanda (repite para ir más atrás)"

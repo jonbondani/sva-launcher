@@ -61,26 +61,16 @@ final class WeatherForecastDialog {
 
     private GradientDrawable panel() {
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(0x26FFFFFF);
+        shape.setColor(0x66101626);
         shape.setCornerRadius(dp(22));
         shape.setStroke(dp(1), 0x22FFFFFF);
         return shape;
     }
 
-    /** Sky colours by weather and daylight, like the iOS backgrounds. */
-    private int[] sky() {
-        int code = forecast.code;
-        if (!forecast.day) return new int[]{0xFF0B1630, 0xFF1C2B4F, 0xFF2C3A5E};
-        if (code >= 95) return new int[]{0xFF2B3240, 0xFF46505F, 0xFF5A6474};
-        if (code >= 51) return new int[]{0xFF3E5468, 0xFF5D7387, 0xFF7C91A4};
-        if (code >= 3) return new int[]{0xFF4F6A86, 0xFF7590AA, 0xFF9AB0C4};
-        return new int[]{0xFF1E6FC8, 0xFF4A95DE, 0xFF7DB8EE};
-    }
-
     private void build() {
         Dialog dialog = new Dialog(activity, R.style.SvaFullScreenDialogTheme);
         FrameLayout root = new FrameLayout(activity);
-        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, sky()));
+        root.setBackground(LiquidTheme.darkBackdrop(activity));
         LinearLayout columns = new LinearLayout(activity);
         columns.setPadding(dp(56), dp(40), dp(56), dp(32));
         root.addView(columns, new FrameLayout.LayoutParams(-1, -1));

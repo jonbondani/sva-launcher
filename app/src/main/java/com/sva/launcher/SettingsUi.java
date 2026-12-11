@@ -172,7 +172,7 @@ final class SettingsUi {
     }
     static LinearLayout page(Activity a, String title, String subtitle, Runnable back) {
         LinearLayout page = new LinearLayout(a); page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(a, 40), dp(a, 24), dp(a, 40), dp(a, 24)); page.setBackgroundColor(background(a));
+        page.setPadding(dp(a, 40), dp(a, 24), dp(a, 40), dp(a, 24)); page.setBackground(LiquidTheme.pageBackdrop(a));
         LinearLayout header = new LinearLayout(a); header.setGravity(Gravity.CENTER_VERTICAL);
         header.addView(text(a, title, 28, false), new LinearLayout.LayoutParams(0, -2, 1));
         header.addView(action(a, "Back", back), new LinearLayout.LayoutParams(dp(a, 112), dp(a, 56)));
