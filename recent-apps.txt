@@ -1,0 +1,8 @@
+apps: com.android.deskclock com.android.contacts
+bound:      Bound services:{Service[label=jonbontv, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}
+com.sva.launcher/com.sva.launcher.LauncherOverrideService
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="list">com.android.contacts|1797512573419;com.android.deskclock|1797512567315;com.android.camera2|1797511709130</string>
+</map>
+RECENT_OK
