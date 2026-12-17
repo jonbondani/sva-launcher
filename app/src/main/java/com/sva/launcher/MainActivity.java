@@ -2936,6 +2936,8 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
 
     private boolean autoUpdateRunning;
     private static final long UPDATE_CHECK_MS = 6L * 60L * 60L * 1000L;
+    /** The test channel changes more often: look every hour. */
+    private static final long UPDATE_CHECK_TEST_MS = 60L * 60L * 1000L;
 
     /**
      * Like other apps: at most every 6 hours, check the firetv-latest release in the background,
@@ -2943,40 +2945,46 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
      */
     private void maybeAutoUpdate() {
         if (autoUpdateRunning || settingsScreen != null) return;
-        // Test builds never offer updates on their own; Settings › Version still lets you go back.
-        if (String.valueOf(Updater.installedName(this)).contains("-test")) return;
+        final boolean testChannel = Updater.testChannel(preferences);
+        final String installedName = String.valueOf(Updater.installedName(this));
+        // A test build only looks for updates when the viewer chose the test channel.
+        if (Updater.testBuild(installedName) >= 0 && !testChannel) return;
         long now = System.currentTimeMillis();
         int installed = Updater.installedCode(this);
         int ready = preferences.getInt("updateReadyCode", 0);
+        String readyName = preferences.getString("updateReadyName", "");
         java.io.File apk = Updater.pendingApk(this);
-        if (ready > installed && apk.isFile()) {
-            if (now - preferences.getLong("updatePromptedAt", 0) > UPDATE_CHECK_MS) offerUpdate(preferences.getString("updateReadyName", ""),
+        boolean readyNewer = ready > 0 && Updater.isNewer(ready, readyName, installed, installedName);
+        if (readyNewer && apk.isFile()) {
+            if (now - preferences.getLong("updatePromptedAt", 0) > UPDATE_CHECK_MS) offerUpdate(readyName,
                     preferences.getString("updateReadyChanges", ""));
             return;
         }
-        if (ready > 0 && ready <= installed) {
+        if (ready > 0 && !readyNewer) {
             // Already installed: drop the leftover download.
             apk.delete();
             preferences.edit().remove("updateReadyCode").remove("updateReadyName").remove("updateReadyChanges").apply();
         }
-        if (now - preferences.getLong("updateCheckedAt", 0) < UPDATE_CHECK_MS) return;
+        long every = testChannel ? UPDATE_CHECK_TEST_MS : UPDATE_CHECK_MS;
+        if (now - preferences.getLong("updateCheckedAt", 0) < every) return;
         autoUpdateRunning = true;
         final android.content.Context app = getApplicationContext();
         ioWorker.execute(() -> {
-            String readyName = null, readyChanges = "";
+            String foundName = null, foundChanges = "";
             try {
-                Updater.Release latest = Updater.latest();
+                Updater.Release latest = Updater.latest(testChannel);
                 preferences.edit().putLong("updateCheckedAt", System.currentTimeMillis()).apply();
-                if (latest.versionCode > Updater.installedCode(app)) {
-                    Updater.download(app, message -> { });
-                    readyChanges = Updater.changesText(latest.changes);
+                if (Updater.isNewer(latest.versionCode, latest.versionName,
+                        Updater.installedCode(app), String.valueOf(Updater.installedName(app)))) {
+                    Updater.download(app, latest, message -> { });
+                    foundChanges = Updater.changesText(latest.changes);
                     preferences.edit().putInt("updateReadyCode", latest.versionCode)
                             .putString("updateReadyName", latest.versionName)
-                            .putString("updateReadyChanges", readyChanges).apply();
-                    readyName = latest.versionName;
+                            .putString("updateReadyChanges", foundChanges).apply();
+                    foundName = latest.versionName;
                 }
             } catch (Exception ignored) { }
-            final String name = readyName, changes = readyChanges;
+            final String name = foundName, changes = foundChanges;
             handler.post(() -> {
                 autoUpdateRunning = false;
                 if (name != null && screenActive && settingsScreen == null) offerUpdate(name, changes);
@@ -3046,6 +3054,8 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         if (focusIndex >= 0 && focusIndex < homeLiveStrip.getChildCount()) homeLiveStrip.getChildAt(focusIndex).requestFocus();
         // Today's games changed: re-fit the "Estoy viendo" cards next to them.
         if (!lastWatching.isEmpty() && watchingFit() != watchingFitShown) renderWatching(lastWatching);
+        else if (lastWatching.isEmpty() && !Stremio.signedIn(preferences) && !demoWatching
+                && Math.min(4, watchingFit()) != watchingFitShown) renderRecentApps();
     }
 
     private void updateHomeCalendarWidget() {
@@ -3395,7 +3405,8 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
     private void maybeRefreshWatching(boolean force) {
         if (watchingStrip == null || watchingLoading) return;
         boolean signedIn = Stremio.signedIn(preferences);
-        if (!signedIn && !demoWatching) { watchingStrip.setVisibility(View.GONE); return; }
+        // Without Stremio the same place shows the apps you opened last ("Seguir viendo").
+        if (!signedIn && !demoWatching) { renderRecentApps(); return; }
         long now = System.currentTimeMillis();
         if (!force && now - watchingLoadedAt < 3 * 60_000L) return;
         watchingLoading = true;
@@ -3429,6 +3440,93 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
         }
         watchingStrip.setVisibility(shown > 0 ? View.VISIBLE : View.GONE);
         if (focusIndex >= 0 && focusIndex < watchingStrip.getChildCount()) watchingStrip.getChildAt(focusIndex).requestFocus();
+    }
+
+    /** "Seguir viendo" without Stremio: a card per recently opened app, newest first. */
+    private void renderRecentApps() {
+        if (watchingStrip == null) return;
+        lastWatching = new ArrayList<>();
+        View focused = watchingStrip.findFocus();
+        int focusIndex = focused == null ? -1 : watchingStrip.indexOfChild(focused);
+        watchingStrip.removeAllViews();
+        int fit = Math.min(4, watchingFit());
+        watchingFitShown = fit;
+        List<RecentApps.Entry> recent = preferences.getBoolean(RecentApps.PREF_SHOW, true)
+                ? RecentApps.recent(this, fit) : new ArrayList<>();
+        long now = System.currentTimeMillis();
+        for (RecentApps.Entry entry : recent) {
+            View card = recentAppCard(entry, now);
+            if (card == null) continue;
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(WATCH_CARD_W), dp(WATCH_CARD_H));
+            params.rightMargin = dp(14);
+            watchingStrip.addView(card, params);
+        }
+        watchingStrip.setVisibility(watchingStrip.getChildCount() > 0 ? View.VISIBLE : View.GONE);
+        if (focusIndex >= 0 && focusIndex < watchingStrip.getChildCount()) watchingStrip.getChildAt(focusIndex).requestFocus();
+    }
+
+    /** The app's TV banner (or its icon on glass) with its name and how long ago it was open. */
+    private View recentAppCard(RecentApps.Entry entry, long now) {
+        PackageManager pm = getPackageManager();
+        CharSequence name;
+        Drawable banner = null, icon = null;
+        try {
+            android.content.pm.ApplicationInfo info = pm.getApplicationInfo(entry.packageName, 0);
+            name = pm.getApplicationLabel(info);
+            try { banner = pm.getApplicationBanner(info); } catch (Exception ignored) { }
+            if (banner == null) icon = pm.getApplicationIcon(info);
+        } catch (Exception gone) {
+            return null;
+        }
+        FrameLayout card = new FrameLayout(this);
+        card.setFocusable(true);
+        card.setClickable(true);
+        card.setFocusableInTouchMode(false);
+        card.setBackground(glassTileStates(16));
+        card.setPadding(dp(3), dp(3), dp(3), dp(3));
+        card.setOnFocusChangeListener(LiquidTheme::animateFocus);
+        card.setContentDescription(name);
+        android.view.ViewOutlineProvider rounded = new android.view.ViewOutlineProvider() {
+            @Override public void getOutline(View view, android.graphics.Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(13));
+            }
+        };
+        ImageView art = new ImageView(this);
+        art.setClipToOutline(true);
+        art.setOutlineProvider(rounded);
+        if (banner != null) {
+            art.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            art.setImageDrawable(banner);
+            card.addView(art, new FrameLayout.LayoutParams(-1, -1));
+        } else {
+            art.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            art.setImageDrawable(icon);
+            FrameLayout.LayoutParams iconParams = new FrameLayout.LayoutParams(dp(46), dp(46), Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+            iconParams.topMargin = dp(12);
+            card.addView(art, iconParams);
+        }
+        View veil = new View(this);
+        veil.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0x00000000, banner != null ? 0xCC000000 : 0x99000000}));
+        veil.setClipToOutline(true);
+        veil.setOutlineProvider(rounded);
+        card.addView(veil, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setPadding(dp(10), 0, dp(10), dp(9));
+        TextView title = label(String.valueOf(name), 13, Color.WHITE, true);
+        title.setTextColor(Color.WHITE);
+        title.setSingleLine(true);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        texts.addView(title);
+        TextView when = label(RecentApps.ago(entry.at, now), 11, 0xD9FFFFFF, false);
+        when.setTextColor(0xD9FFFFFF);
+        when.setSingleLine(true);
+        texts.addView(when);
+        card.addView(texts, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        card.setOnClickListener(v -> launchApp(entry.packageName));
+        return card;
     }
 
     /** As many cards as fit next to today's games without crowding the hero area. */
@@ -4332,7 +4430,10 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
     private void launchApp(String packageName) {
         Intent launch = getPackageManager().getLeanbackLaunchIntentForPackage(packageName);
         if (launch == null) launch = getPackageManager().getLaunchIntentForPackage(packageName);
-        if (launch != null) try { startActivity(launch); } catch (Exception ignored) { }
+        if (launch != null) try {
+            startActivity(launch);
+            RecentApps.record(this, packageName);
+        } catch (Exception ignored) { }
     }
 
     private void renderGames() {
@@ -5874,14 +5975,16 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                     Updater.Release found = pending;
                     try {
                         if (pending == null) {
-                            found = Updater.latest();
-                            result = found.versionCode > Updater.installedCode(MainActivity.this)
+                            found = Updater.latest(Updater.testChannel(preferences));
+                            boolean newer = Updater.isNewer(found.versionCode, found.versionName,
+                                    Updater.installedCode(MainActivity.this), String.valueOf(Updater.installedName(MainActivity.this)));
+                            result = newer
                                     ? "Hay una versión nueva: " + found.versionName + ". Pulsa de nuevo para instalarla."
                                             + changesSuffix(found)
                                     : "Ya tienes la última versión.";
-                            if (found.versionCode <= Updater.installedCode(MainActivity.this)) found = null;
+                            if (!newer) found = null;
                         } else {
-                            Updater.install(MainActivity.this, message -> handler.post(() -> setUpdateStatus(message)));
+                            Updater.install(MainActivity.this, pending, message -> handler.post(() -> setUpdateStatus(message)));
                             result = "Confirma la instalación en la pantalla que aparece.";
                         }
                     } catch (Exception error) {
@@ -5902,6 +6005,19 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
             });
             addFormHint(form, "La primera vez, Fire TV pedirá permitir que jonbontv instale apps (Opciones para desarrolladores › "
                     + "Instalar apps desconocidas › jonbontv). Tus ajustes se conservan al actualizar.");
+            boolean testChannel = Updater.testChannel(preferences);
+            addChoice(form, "Recibir versiones de pruebas", new String[]{"Sí", "No"}, testChannel ? 0 : 1, index -> {
+                boolean on = index == 0;
+                if (on == Updater.testChannel(preferences)) return;
+                // Look again at once with the new channel; a download for the old one is dropped.
+                Updater.pendingApk(MainActivity.this).delete();
+                preferences.edit().putBoolean(Updater.PREF_TEST_CHANNEL, on).remove("updateCheckedAt")
+                        .remove("updateReadyCode").remove("updateReadyName").remove("updateReadyChanges").apply();
+                availableUpdate = null;
+                renderSection();
+            });
+            addFormHint(form, "Con «Sí», jonbontv también te avisa de cada versión de pruebas y la instala igual que una "
+                    + "normal, sin comandos. Con «No», solo de las versiones estables.");
             renderAdbSwitch(form);
         }
 
@@ -6580,6 +6696,19 @@ private void updateCalendarDetails(List<PublicCalendarRepository.Event> events) 
                         preferences.edit().putBoolean("showGreeting", index == 0).apply();
                         if (greeting != null) greeting.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
                     });
+            addChoice(form, "Seguir viendo en el inicio", new String[]{"Mostrar", "Ocultar"},
+                    preferences.getBoolean(RecentApps.PREF_SHOW, true) ? 0 : 1, index -> {
+                        preferences.edit().putBoolean(RecentApps.PREF_SHOW, index == 0).apply();
+                        if (!Stremio.signedIn(preferences)) renderRecentApps();
+                    });
+            Button clearRecent = addFormButton(form, "Borrar el historial de «Seguir viendo»", null);
+            clearRecent.setOnClickListener(v -> {
+                RecentApps.clear(MainActivity.this);
+                if (!Stremio.signedIn(preferences)) renderRecentApps();
+                Tr.toast(MainActivity.this, "Historial borrado.", Toast.LENGTH_SHORT).show();
+            });
+            addFormHint(form, "Las últimas apps que has abierto (MaxPlayer, Movistar+, DAZN…), para volver con un botón. "
+                    + "Solo se guarda qué app y cuándo, en la tele.");
             EditText nameField = addInput(form, "Tu nombre", Greeting.DEFAULT_NAME,
                     preferences.getString("userName", Greeting.DEFAULT_NAME), false);
             addFormButton(form, "Guardar nombre", v -> {

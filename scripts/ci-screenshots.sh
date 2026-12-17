@@ -297,6 +297,71 @@ adb shell settings get secure enabled_accessibility_services >> "$OUT/home-crash
 adb logcat -d | grep "SvaHomeRepair" | tail -8 >> "$OUT/home-crash.txt"
 case "$(bound)" in *"jonbontv"*|*"LauncherOverrideService"*) echo "REBOUND_OK" >> "$OUT/home-crash.txt" ;; *) echo "REBOUND_FAILED" >> "$OUT/home-crash.txt" ;; esac
 adb shell dumpsys tv_input > "$OUT/tv_input.txt" 2>&1
+# "Seguir viendo" without Stremio: two apps opened by hand show up on Home, newest first.
+adb shell pm grant com.sva.launcher android.permission.WRITE_SECURE_SETTINGS
+adb shell settings put secure enabled_accessibility_services com.sva.launcher/com.sva.launcher.LauncherOverrideService
+adb shell settings put secure accessibility_enabled 1
+pick() { for p in "$@"; do adb shell pm path "$p" > /dev/null 2>&1 && { echo "$p"; return; }; done; }
+first_app=$(pick com.google.android.deskclock com.android.deskclock)
+second_app=$(pick com.google.android.contacts com.android.contacts com.google.android.calendar com.android.calendar)
+echo "apps: $first_app $second_app" > "$OUT/recent-apps.txt"
+adb shell am force-stop com.sva.launcher
+adb shell am start -W -n com.sva.launcher/.MainActivity > /dev/null; sleep 12
+adb shell monkey -p "$first_app" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 6
+adb shell monkey -p "$second_app" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 6
+adb shell settings get secure enabled_accessibility_services >> "$OUT/recent-apps.txt"
+adb shell am start -W -n com.sva.launcher/.MainActivity > /dev/null; sleep 8
+shot 20-recent-apps
+adb shell run-as com.sva.launcher cat shared_prefs/recentApps.xml >> "$OUT/recent-apps.txt" 2>&1
+list=$(adb shell run-as com.sva.launcher cat shared_prefs/recentApps.xml 2>/dev/null | tr -d '\r')
+case "$list" in
+  *"$second_app|"*"$first_app|"*) echo "RECENT_OK" >> "$OUT/recent-apps.txt" ;;
+  *) echo "RECENT_FAIL" >> "$OUT/recent-apps.txt" ;;
+esac
+case "$list" in *com.sva.launcher\|*|*com.android.settings\|*) echo "RECENT_SKIP_FAIL" >> "$OUT/recent-apps.txt" ;; esac
+
+# Ambient mode: switch Fire OS's screensaver to jonbontv's from its own settings, then start it.
+tap_ss() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  b=$(adb shell cat /sdcard/ui.xml | tr '>' '\n' | grep -F "text=\"$1\"" | head -1 | grep -o 'bounds="[^"]*"' | grep -o '[0-9]\+')
+  set -- $b
+  [ $# -eq 4 ] || return 1
+  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2
+}
+adb shell settings get secure screensaver_components > "$OUT/system-screensaver.txt"
+adb shell am start -W -n com.sva.launcher/.ScreensaverSettingsActivity > /dev/null; sleep 5
+shot 21a-screensaver-settings
+for i in $(seq 1 40); do
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb shell cat /sdcard/ui.xml | grep -qF 'text="Salvapantallas de Fire TV"' && break
+  adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4
+done
+shot 21b-ambient-section
+if tap_ss "Salvapantallas de Fire TV" && tap_ss "El de jonbontv"; then echo "tapped" >> "$OUT/system-screensaver.txt"; fi
+sleep 2; shot 21c-ambient-chosen
+now=$(adb shell settings get secure screensaver_components | tr -d '\r')
+echo "after: $now" >> "$OUT/system-screensaver.txt"
+case "$now" in com.sva.launcher/*ScreensaverService) echo "SYSTEM_SS_OK" >> "$OUT/system-screensaver.txt" ;;
+  *) echo "SYSTEM_SS_FAIL" >> "$OUT/system-screensaver.txt" ;; esac
+adb shell am force-stop com.sva.launcher
+adb shell am start -n com.android.systemui/.Somnambulator > /dev/null 2>&1; sleep 10
+shot 21d-ambient-running
+adb shell dumpsys dreams | head -40 >> "$OUT/system-screensaver.txt"
+adb shell input keyevent KEYCODE_BACK; sleep 2
+# Back to "El de Amazon" (here: whatever the emulator had), from the same setting.
+adb shell am start -W -n com.sva.launcher/.ScreensaverSettingsActivity > /dev/null; sleep 5
+for i in $(seq 1 40); do
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb shell cat /sdcard/ui.xml | grep -qF 'text="Salvapantallas de Fire TV"' && break
+  adb shell input keyevent KEYCODE_DPAD_DOWN; sleep 0.4
+done
+tap_ss "Salvapantallas de Fire TV" && tap_ss "El de Amazon"
+back=$(adb shell settings get secure screensaver_components | tr -d '\r')
+echo "restored: $back" >> "$OUT/system-screensaver.txt"
+case "$back" in com.sva.launcher/*) echo "RESTORE_FAIL" >> "$OUT/system-screensaver.txt" ;;
+  *) echo "RESTORE_OK" >> "$OUT/system-screensaver.txt" ;; esac
+adb shell am force-stop com.sva.launcher
+
 adb logcat -d | grep -vE "RuntimeInit|commands.input|Shutting down VM|default boot image|lock profiling" | tail -400 > "$OUT/log.txt"
 if [ "$(grep -c "FATAL EXCEPTION" "$OUT/log.txt")" -gt "$(grep -c "shell-induced crash" "$OUT/log.txt")" ]; then echo "CRASH" > "$OUT/CRASHED"; fi
 # Earlier crashes may have scrolled out of the tail above.

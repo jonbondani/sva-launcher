@@ -166,6 +166,8 @@ public final class LauncherOverrideService extends AccessibilityService {
                 // The viewer opened something else: a queued reopen must not pull them back.
                 cancelReopen();
                 uncover();
+                // Remembered for "Seguir viendo" on Home (only the app and when, kept on the TV).
+                try { RecentApps.record(this, pkg); } catch (RuntimeException ignored) { }
             }
             return;
         }

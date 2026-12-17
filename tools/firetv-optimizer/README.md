@@ -145,3 +145,13 @@ Para no escribir enlaces largos con el mando. Los enlaces van directos a la tele
 ```
 
 `sva-tema auto` sigue la fecha: Halloween del 25 de octubre al 2 de noviembre, Navidad del 1 de diciembre al 6 de enero y, el resto del año, la estación. `clasico` vuelve al paisaje de montaña de siempre.
+
+### Modo ambiente (salvapantallas de jonbontv en toda la tele)
+
+```bash
+./firetv-optimizer.sh -d <IP> sva-salvapantallas on 5   # el de jonbontv, a los 5 minutos sin tocar el mando
+./firetv-optimizer.sh -d <IP> sva-salvapantallas off    # vuelve el que había (o el de Amazon)
+./firetv-optimizer.sh -d <IP> sva-salvapantallas estado
+```
+
+Muestra la hora, el tiempo, el próximo partido y la próxima cita sobre el fondo del tema o tus fotos, también encima de otras apps. Se puede cambiar igual desde jonbontv: Ajustes › Salvapantallas.

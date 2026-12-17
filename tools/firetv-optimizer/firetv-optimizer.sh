@@ -13,7 +13,7 @@
 # =============================================================================
 set -u
 
-VERSION="1.13.1"
+VERSION="1.14.0"
 BASE_DIR="${FTVO_HOME:-$HOME/firetv-optimizer}"
 BACKUP_DIR="$BASE_DIR/copias"
 ADB="${ADB:-adb}"
@@ -1169,6 +1169,43 @@ cmd_sva_tema() {
   ok "Tema enviado a la tele: $tema (se aplica al momento; para volver: sva-tema auto)."
 }
 
+# Modo ambiente en toda la tele: el salvapantallas de jonbontv (hora, tiempo, próximo partido y
+# próxima cita) como salvapantallas de Fire OS. "off" vuelve al que había (o al de Amazon).
+cmd_sva_salvapantallas() {
+  local mode="${1:-}" minutos="${2:-}"
+  case "$minutos" in *[!0-9]*) die "Los minutos deben ser un número." ;; esac
+  resolve_target; need_sva
+  case "$mode" in
+    on|si|sí)
+      local actual; actual="$(dsh settings get secure screensaver_components | tr -d '\r')"
+      case "$actual" in
+        "$SVA_PKG"/*) ;;
+        ""|null) ;;
+        *) mkdir -p "$BASE_DIR"; printf '%s\n' "$actual" > "$BASE_DIR/salvapantallas-anterior.txt" ;;
+      esac
+      dsh settings put secure screensaver_components "$SVA_PKG/.ScreensaverService"
+      dsh settings put secure screensaver_enabled 1
+      if [ -n "$minutos" ]; then
+        dsh settings put system screen_off_timeout "$((minutos * 60000))"
+      fi
+      ok "Salvapantallas de jonbontv activado$([ -n "$minutos" ] && echo " (a los $minutos min)")."
+      ;;
+    off|no)
+      local antes="com.amazon.bueller.photos/.daydream.ScreenSaverService"
+      [ -s "$BASE_DIR/salvapantallas-anterior.txt" ] && antes="$(cat "$BASE_DIR/salvapantallas-anterior.txt")"
+      dsh settings put secure screensaver_components "$antes"
+      ok "Vuelve el salvapantallas anterior: $antes"
+      ;;
+    estado|"")
+      info "Salvapantallas: $(dsh settings get secure screensaver_components | tr -d '\r')"
+      local ms; ms="$(dsh settings get system screen_off_timeout | tr -d '\r')"
+      case "$ms" in ""|*[!0-9]*) ms=0 ;; esac
+      info "Empieza a los: $((ms / 60000)) min"
+      ;;
+    *) die "Uso: sva-salvapantallas <on [minutos]|off|estado>" ;;
+  esac
+}
+
 cmd_sva_equipo() {
   local name="${1:-}" url="${2:-}"
   [ -n "$name" ] && [ -n "$url" ] || die "Uso: sva-equipo \"Nombre\" <enlace-ical>"
@@ -1243,6 +1280,7 @@ ${C_BOLD}jonbontv${C_0}
   sva-lista <m3u> [guía]         Manda a jonbontv una lista de canales M3U (y su guía); se confirma en la tele
   sva-calendario <ical>          Manda a jonbontv tu calendario de Google (dirección iCal); se confirma en la tele
   sva-tema <tema>                Tema de jonbontv: auto (según la fecha), otoño, halloween, navidad, invierno,
+  sva-salvapantallas on [min]|off  Modo ambiente: el salvapantallas de jonbontv para toda la tele
                                  primavera, verano o clasico
 
 ${C_BOLD}Opciones${C_0}
@@ -1408,6 +1446,7 @@ case "${CMD:-menu}" in
   sva-lista)       cmd_sva_lista "$@" ;;
   sva-calendario)  cmd_sva_calendario "$@" ;;
   sva-tema)        cmd_sva_tema "$@" ;;
+  sva-salvapantallas) cmd_sva_salvapantallas "$@" ;;
   instalar)        cmd_instalar "$@" ;;
   sva-inicio)      cmd_sva_inicio "$@" ;;
   sva-equipo)      cmd_sva_equipo "$@" ;;

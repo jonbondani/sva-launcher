@@ -14,6 +14,7 @@ final class ScreensaverPreferences {
     static final String CLOCK = "screensaverClock";
     static final String WEATHER = "screensaverWeather";
     static final String EVENTS = "screensaverEvents";
+    static final String MATCHES = "screensaverMatches";
     static final String[] THEMES = {"cinema", "darkroom", "editorial", "floating_prints", "monolith", "prism", "silhouette", "travel_journal", "photo_weave"};
     static final String[] NAMES = {"Cinema", "Darkroom", "Editorial", "Floating Prints", "Monolith", "Prism", "Silhouette", "Travel Journal", "Photo Weave"};
     static final String[] DESCRIPTIONS = {

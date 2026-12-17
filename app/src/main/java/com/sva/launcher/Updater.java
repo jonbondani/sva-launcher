@@ -27,6 +27,9 @@ import java.nio.charset.StandardCharsets;
  */
 final class Updater {
     static final String RELEASE = "https://github.com/jonbondani/sva-launcher/releases/download/firetv-latest/";
+    /** Test channel: builds from firetv-next, offered only when "Recibir versiones de pruebas" is on. */
+    static final String TEST_RELEASE = "https://github.com/jonbondani/sva-launcher/releases/download/firetv-test/";
+    static final String PREF_TEST_CHANNEL = "updateTestChannel";
     private static final String ACTION_STATUS = "com.sva.launcher.UPDATE_STATUS";
     private static final int MAX_APK_BYTES = 120 * 1024 * 1024;
 
@@ -37,18 +40,29 @@ final class Updater {
         final String versionName;
         /** What changed since the previous release, one line each (may be empty). */
         final java.util.List<String> changes;
+        /** Where its APK is downloaded from. */
+        final String apk;
         Release(int versionCode, String versionName) { this(versionCode, versionName, java.util.Collections.emptyList()); }
         Release(int versionCode, String versionName, java.util.List<String> changes) {
+            this(versionCode, versionName, changes, RELEASE + "sva-firetv.apk");
+        }
+        Release(int versionCode, String versionName, java.util.List<String> changes, String apk) {
             this.versionCode = versionCode;
             this.versionName = versionName;
             this.changes = changes;
+            this.apk = apk;
         }
+        boolean test() { return testBuild(versionName) >= 0; }
     }
 
     static final int MAX_CHANGES = 8;
 
     /** Pure: parses version.json as published by the release workflow. */
     static Release parse(String body) throws org.json.JSONException {
+        return parse(body, RELEASE + "sva-firetv.apk");
+    }
+
+    static Release parse(String body, String apk) throws org.json.JSONException {
         JSONObject json = new JSONObject(body);
         int code = json.getInt("versionCode");
         java.util.List<String> changes = new java.util.ArrayList<>();
@@ -59,7 +73,31 @@ final class Updater {
                 if (!line.isEmpty()) changes.add(line);
             }
         }
-        return new Release(code, json.optString("versionName", String.valueOf(code)), changes);
+        return new Release(code, json.optString("versionName", String.valueOf(code)), changes, apk);
+    }
+
+    /** Pure: N in a "4.0.1-test.N" name, or -1 for a stable build. */
+    static int testBuild(String versionName) {
+        if (versionName == null) return -1;
+        int at = versionName.indexOf("-test.");
+        if (at < 0) return -1;
+        try { return Integer.parseInt(versionName.substring(at + 6).trim()); } catch (NumberFormatException e) { return 0; }
+    }
+
+    /**
+     * Pure: whether a published build is newer than the installed one. Test builds share their
+     * versionCode (stable + 1), so between two of them the build number decides.
+     */
+    static boolean isNewer(int code, String name, int installedCode, String installedName) {
+        if (code != installedCode) return code > installedCode;
+        return testBuild(name) > testBuild(installedName);
+    }
+
+    /** Pure: the newer of two releases (either may be null). */
+    static Release newest(Release a, Release b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        return isNewer(b.versionCode, b.versionName, a.versionCode, a.versionName) ? b : a;
     }
 
     /** Pure: the changes as a bulleted block for a dialog, or "" when there are none. */
@@ -110,15 +148,31 @@ final class Updater {
         }
     }
 
-    /** Blocking: reads version.json from the release. */
+    /** Blocking: reads version.json from the stable release. */
     static Release latest() throws Exception {
+        return latest(false);
+    }
+
+    /** Blocking: the newest published build; with the test channel, stable or test, whichever is newer. */
+    static Release latest(boolean testChannel) throws Exception {
         String body = new String(download(RELEASE + "version.json", 64 * 1024, null), StandardCharsets.UTF_8);
-        return parse(body);
+        Release stable = parse(body);
+        if (!testChannel) return stable;
+        try {
+            String test = new String(download(TEST_RELEASE + "version.json", 64 * 1024, null), StandardCharsets.UTF_8);
+            return newest(stable, parse(test, TEST_RELEASE + "sva-firetv-test.apk"));
+        } catch (Exception noTestBuild) {
+            return stable;
+        }
+    }
+
+    static boolean testChannel(android.content.SharedPreferences preferences) {
+        return preferences.getBoolean(PREF_TEST_CHANNEL, false);
     }
 
     /** Blocking: downloads the APK and hands it to the system installer (which asks to confirm). */
-    static void install(Context context, Progress progress) throws Exception {
-        installFile(context, download(context, progress), progress);
+    static void install(Context context, Release release, Progress progress) throws Exception {
+        installFile(context, download(context, release, progress), progress);
     }
 
     /** Where a background download of the next version is kept until it is installed. */
@@ -127,10 +181,10 @@ final class Updater {
     }
 
     /** Blocking: downloads the release APK into the cache (used by the silent background check). */
-    static java.io.File download(Context context, Progress progress) throws Exception {
+    static java.io.File download(Context context, Release release, Progress progress) throws Exception {
         java.io.File target = pendingApk(context), partial = new java.io.File(target.getPath() + ".part");
         try (OutputStream out = new java.io.FileOutputStream(partial)) {
-            downloadTo(RELEASE + "sva-firetv.apk", out, progress);
+            downloadTo(release.apk, out, progress);
         }
         if (!partial.renameTo(target)) throw new IllegalStateException("No se pudo guardar la descarga.");
         return target;

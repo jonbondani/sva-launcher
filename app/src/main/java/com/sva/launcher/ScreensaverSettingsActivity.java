@@ -61,9 +61,27 @@ public final class ScreensaverSettingsActivity extends Activity {
                 index -> prefs.edit().putInt(ScreensaverPreferences.INTERVAL, ScreensaverPreferences.INTERVALS[index]).apply()));
         SettingsUi.heading(page, "Overlays");
         overlayToggle("Clock", ScreensaverPreferences.CLOCK, true);
-        overlayToggle("Weather", ScreensaverPreferences.WEATHER, false);
-        overlayToggle("Events", ScreensaverPreferences.EVENTS, false);
+        overlayToggle("Weather", ScreensaverPreferences.WEATHER, true);
+        overlayToggle("Próximo partido", ScreensaverPreferences.MATCHES, true);
+        overlayToggle("Events", ScreensaverPreferences.EVENTS, true);
         SettingsUi.hint(page, "Weather and events use your Home location and calendar.");
+        SettingsUi.heading(page, "Modo ambiente en toda la tele");
+        if (SystemScreensaver.canChange(this)) {
+            boolean on = SystemScreensaver.isOn(this);
+            SettingsUi.add(page, SettingsUi.choice(this, "Salvapantallas de Fire TV",
+                    new String[]{"El de jonbontv", "El de Amazon"}, on ? 0 : 1, index -> {
+                        boolean want = index == 0;
+                        boolean done = SystemScreensaver.set(this, prefs, want);
+                        Tr.toast(this, done ? (want ? "Listo: Fire TV usará el salvapantallas de jonbontv."
+                                : "Listo: vuelve el salvapantallas de Amazon.")
+                                : "Fire TV no aceptó el cambio.", android.widget.Toast.LENGTH_LONG).show();
+                    }));
+            SettingsUi.hint(page, "Sale cuando dejas la tele sin tocar el mando, también encima de otras apps (por ejemplo, "
+                    + "con MaxPlayer en pausa). El tiempo de espera es el de Ajustes de Fire TV › Pantalla y sonido › Salvapantallas.");
+        } else {
+            SettingsUi.hint(page, "Para usarlo como salvapantallas de toda la tele, jonbontv necesita un permiso que se "
+                    + "concede una vez desde el ordenador:  ./firetv-optimizer.sh sva-inicio");
+        }
         SettingsUi.heading(page, "Activation");
         String[] idleOptions = new String[ScreensaverPreferences.IDLE_MINUTES.length];
         int idle = ScreensaverPreferences.idleMinutes(prefs.getInt(ScreensaverPreferences.IDLE, 0));

@@ -26,7 +26,8 @@ final class LauncherBackup {
                 + "weatherCache weatherLocationLabel weatherLocationMode youtubeCards liquidGlassMode navigationOrder seasonTheme");
         register(types, "boolean", "24h customApps guideCollapsed showDate weatherFahrenheit weatherMph "
                 + "youtubeArtworkFeedFallbackTried hideLiveTvNavigation hideGamesNavigation hideEventsNavigation "
-                + "screensaverClock screensaverWeather screensaverEvents seasonAnimation");
+                + "screensaverClock screensaverWeather screensaverEvents seasonAnimation showRecentApps updateTestChannel "
+                + "screensaverMatches");
         register(types, "integer", "publicCalendarAttemptedVersion publicCalendarCacheVersion liveTvNavigationPosition "
                 + "screensaverIdleMinutes screensaverIntervalSeconds");
         register(types, "long", "channelsAttempted channelsUpdated guideAttempted guideUpdated "

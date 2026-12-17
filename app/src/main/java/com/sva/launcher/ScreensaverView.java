@@ -36,6 +36,7 @@ final class ScreensaverView extends View {
     private long clockMinute = -1;
     private String clockLabel = "", dateLabel = "";
     private String weatherLabel = "", weatherDetail = "", eventLabel = "", eventDetail = "";
+    private String matchLabel = "", matchDetail = "";
     private final Runnable next = this::loadNext;
     private final Runnable redraw = new Runnable() {
         @Override public void run() {
@@ -249,11 +250,6 @@ final class ScreensaverView extends View {
         if (!status.isEmpty()) write(canvas, status, w * .05f, h * (theme == 0 ? .96f : .985f), h * .021f, paperTheme ? 0xCC3D3931 : 0xCCFFFFFF, Typeface.NORMAL);
     }
     private void drawInformation(Canvas canvas, float w, float h, float time, boolean paperTheme) {
-        boolean showClock = prefs.getBoolean(ScreensaverPreferences.CLOCK, true);
-        boolean showWeather = prefs.getBoolean(ScreensaverPreferences.WEATHER, false);
-        boolean showEvents = prefs.getBoolean(ScreensaverPreferences.EVENTS, false);
-        int count = (showClock ? 1 : 0) + (showWeather ? 1 : 0) + (showEvents ? 1 : 0);
-        if (count == 0) return;
         long now = System.currentTimeMillis();
         long minute = now / 60_000L;
         if (minute != clockMinute) {
@@ -263,6 +259,13 @@ final class ScreensaverView extends View {
             dateLabel = new SimpleDateFormat("EEE, d MMM", Tr.formatLocale()).format(new Date(now));
             updateInformation(now);
         }
+        boolean showClock = prefs.getBoolean(ScreensaverPreferences.CLOCK, true);
+        boolean showWeather = prefs.getBoolean(ScreensaverPreferences.WEATHER, true);
+        boolean showEvents = prefs.getBoolean(ScreensaverPreferences.EVENTS, true);
+        // The next match of the followed teams, only when there is one this week.
+        boolean showMatch = prefs.getBoolean(ScreensaverPreferences.MATCHES, true) && !matchLabel.isEmpty();
+        int count = (showClock ? 1 : 0) + (showWeather ? 1 : 0) + (showEvents ? 1 : 0) + (showMatch ? 1 : 0);
+        if (count == 0) return;
         float drift = (float) Math.sin(time / 35) * w * .008f;
         float columnWidth = w * .9f / count;
         float x = w * .05f + drift;
@@ -276,6 +279,10 @@ final class ScreensaverView extends View {
         }
         if (showWeather) {
             informationColumn(canvas, weatherLabel, weatherDetail, x, h, columnWidth, foreground, secondary);
+            x += columnWidth;
+        }
+        if (showMatch) {
+            informationColumn(canvas, matchLabel, matchDetail, x, h, columnWidth, foreground, secondary);
             x += columnWidth;
         }
         if (showEvents) informationColumn(canvas, eventLabel, eventDetail, x, h, columnWidth, foreground, secondary);
@@ -302,8 +309,9 @@ final class ScreensaverView extends View {
     }
 
     private void updateInformation(long now) {
-        weatherLabel = "Weather unavailable";
-        weatherDetail = "Set up weather in Launcher Settings";
+        android.content.Context context = getContext();
+        weatherLabel = Tr.s(context, "Weather unavailable");
+        weatherDetail = Tr.s(context, "Set up weather in Launcher Settings");
         try {
             WeatherRepository.Forecast forecast = WeatherRepository.Forecast.fromJson(
                     new org.json.JSONObject(prefs.getString("weatherCache", "")));
@@ -315,8 +323,20 @@ final class ScreensaverView extends View {
                 weatherDetail = forecast.location;
             }
         } catch (Exception ignored) { }
-        eventLabel = "No upcoming events";
-        eventDetail = "Your calendar";
+        matchLabel = "";
+        matchDetail = "";
+        try {
+            MatchRepository.Match match = MatchRepository.forHome(context, now, 7L * 24L * 60L * 60L * 1000L);
+            if (match != null) {
+                matchLabel = match.title;
+                matchDetail = match.isLive(now) ? "En directo · " + match.competition
+                        : MatchesActivity.dayLabel(match.startMs, now) + " · "
+                        + (match.timeTbc ? "hora por confirmar" : MatchesActivity.timeLabel(match.startMs))
+                        + " · " + match.competition;
+            }
+        } catch (Exception ignored) { }
+        eventLabel = Tr.s(context, "No upcoming events");
+        eventDetail = Tr.s(context, "Your calendar");
         try {
             org.json.JSONArray events = new org.json.JSONArray(prefs.getString("publicCalendarEvents", "[]"));
             org.json.JSONObject nextEvent = null;
@@ -328,11 +348,11 @@ final class ScreensaverView extends View {
                 if (start < earliest) { earliest = start; nextEvent = event; }
             }
             if (nextEvent != null) {
-                eventLabel = nextEvent.optString("title", "Calendar event").replaceAll("\\s+", " ");
+                eventLabel = nextEvent.optString("title", Tr.s(context, "Calendar event")).replaceAll("\\s+", " ");
                 boolean allDay = nextEvent.optBoolean("allDay", false);
-                eventDetail = (earliest <= now ? "Now · " : "Up next · ")
-                        + new SimpleDateFormat(allDay ? "EEE, d MMM" : "EEE · h:mm a", Tr.formatLocale())
-                        .format(new Date(earliest)) + (allDay ? " · All day" : "");
+                eventDetail = (earliest <= now ? Tr.s(context, "Now · ") : Tr.s(context, "Up next · "))
+                        + new SimpleDateFormat(allDay ? "EEE, d MMM" : (android.text.format.DateFormat.is24HourFormat(context) ? "EEE · HH:mm" : "EEE · h:mm a"), Tr.formatLocale())
+                        .format(new Date(earliest)) + (allDay ? " · " + Tr.s(context, "All day") : "");
             }
         } catch (Exception ignored) { }
     }
