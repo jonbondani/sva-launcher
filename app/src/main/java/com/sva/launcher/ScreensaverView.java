@@ -37,6 +37,7 @@ final class ScreensaverView extends View {
     private String clockLabel = "", dateLabel = "";
     private String weatherLabel = "", weatherDetail = "", eventLabel = "", eventDetail = "";
     private String matchLabel = "", matchDetail = "";
+    private boolean hasEvent;
     private final Runnable next = this::loadNext;
     private final Runnable redraw = new Runnable() {
         @Override public void run() {
@@ -93,8 +94,8 @@ final class ScreensaverView extends View {
                 current = photoWindow.get(currentKey);
                 artScene = makeScene();
                 changedAt = SystemClock.uptimeMillis();
-                status = hasSavedPhoto ? "" : album.isEmpty()
-                        ? "Add a Google Photos album in Screensaver settings" : "Loading your photographs…";
+                // Without an album the theme wallpaper is the intended look: no nagging line.
+                status = hasSavedPhoto || album.isEmpty() ? "" : Tr.s(getContext(), "Loading your photographs…");
                 if (hasSavedPhoto) frame = 1;
                 if (!cached.isEmpty()) {
                     setUrls(cached);
@@ -111,7 +112,7 @@ final class ScreensaverView extends View {
                 });
             } catch (Exception ignored) {
                 main.post(() -> {
-                    if (!stopped) status = frame > 0 ? "" : "Album unavailable · showing landscape wallpaper";
+                    if (!stopped) status = frame > 0 ? "" : Tr.s(getContext(), "Album unavailable · showing landscape wallpaper");
                 });
             }
         });
@@ -254,14 +255,14 @@ final class ScreensaverView extends View {
         long minute = now / 60_000L;
         if (minute != clockMinute) {
             clockMinute = minute;
-            clockLabel = new SimpleDateFormat(android.text.format.DateFormat.is24HourFormat(getContext())
-                    ? "HH:mm" : "h:mm a", Tr.formatLocale()).format(new Date(now));
+            clockLabel = new SimpleDateFormat(twentyFourHours() ? "HH:mm" : "h:mm a", Tr.formatLocale()).format(new Date(now));
             dateLabel = new SimpleDateFormat("EEE, d MMM", Tr.formatLocale()).format(new Date(now));
             updateInformation(now);
         }
         boolean showClock = prefs.getBoolean(ScreensaverPreferences.CLOCK, true);
         boolean showWeather = prefs.getBoolean(ScreensaverPreferences.WEATHER, true);
-        boolean showEvents = prefs.getBoolean(ScreensaverPreferences.EVENTS, true);
+        // The next calendar event, only when there is one (an empty column just says "nothing").
+        boolean showEvents = prefs.getBoolean(ScreensaverPreferences.EVENTS, true) && hasEvent;
         // The next match of the followed teams, only when there is one this week.
         boolean showMatch = prefs.getBoolean(ScreensaverPreferences.MATCHES, true) && !matchLabel.isEmpty();
         int count = (showClock ? 1 : 0) + (showWeather ? 1 : 0) + (showEvents ? 1 : 0) + (showMatch ? 1 : 0);
@@ -308,6 +309,12 @@ final class ScreensaverView extends View {
         canvas.drawText(fitted, x, y, text);
     }
 
+    /** 24-hour clock when the system says so, and always in Spanish (as on Home). */
+    private boolean twentyFourHours() {
+        return android.text.format.DateFormat.is24HourFormat(getContext())
+                || "es".equals(Tr.formatLocale().getLanguage());
+    }
+
     private void updateInformation(long now) {
         android.content.Context context = getContext();
         weatherLabel = Tr.s(context, "Weather unavailable");
@@ -319,7 +326,7 @@ final class ScreensaverView extends View {
                 boolean fahrenheit = prefs.getBoolean("weatherFahrenheit", false);
                 double temperature = fahrenheit ? WeatherRepository.fahrenheit(forecast.temperature) : forecast.temperature;
                 weatherLabel = Math.round(temperature) + (fahrenheit ? "°F" : "°C")
-                        + " · " + WeatherRepository.condition(forecast.code);
+                        + " · " + Tr.s(context, WeatherRepository.condition(forecast.code));
                 weatherDetail = forecast.location;
             }
         } catch (Exception ignored) { }
@@ -335,6 +342,7 @@ final class ScreensaverView extends View {
                         + " · " + match.competition;
             }
         } catch (Exception ignored) { }
+        hasEvent = false;
         eventLabel = Tr.s(context, "No upcoming events");
         eventDetail = Tr.s(context, "Your calendar");
         try {
@@ -348,10 +356,11 @@ final class ScreensaverView extends View {
                 if (start < earliest) { earliest = start; nextEvent = event; }
             }
             if (nextEvent != null) {
+                hasEvent = true;
                 eventLabel = nextEvent.optString("title", Tr.s(context, "Calendar event")).replaceAll("\\s+", " ");
                 boolean allDay = nextEvent.optBoolean("allDay", false);
                 eventDetail = (earliest <= now ? Tr.s(context, "Now · ") : Tr.s(context, "Up next · "))
-                        + new SimpleDateFormat(allDay ? "EEE, d MMM" : (android.text.format.DateFormat.is24HourFormat(context) ? "EEE · HH:mm" : "EEE · h:mm a"), Tr.formatLocale())
+                        + new SimpleDateFormat(allDay ? "EEE, d MMM" : (twentyFourHours() ? "EEE · HH:mm" : "EEE · h:mm a"), Tr.formatLocale())
                         .format(new Date(earliest)) + (allDay ? " · " + Tr.s(context, "All day") : "");
             }
         } catch (Exception ignored) { }

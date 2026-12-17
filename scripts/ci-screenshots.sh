@@ -305,8 +305,13 @@ pick() { for p in "$@"; do adb shell pm path "$p" > /dev/null 2>&1 && { echo "$p
 first_app=$(pick com.google.android.deskclock com.android.deskclock)
 second_app=$(pick com.google.android.contacts com.android.contacts com.google.android.calendar com.android.calendar)
 echo "apps: $first_app $second_app" > "$OUT/recent-apps.txt"
-adb shell am force-stop com.sva.launcher
-adb shell am start -W -n com.sva.launcher/.MainActivity > /dev/null; sleep 12
+adb shell am start -W -n com.sva.launcher/.MainActivity > /dev/null; sleep 4
+# The service must be bound before the apps open (after a force-stop Android takes a while).
+for i in $(seq 1 30); do
+  adb shell dumpsys accessibility | grep -i "bound services" | grep -q "jonbontv" && break
+  sleep 2
+done
+echo "bound: $(adb shell dumpsys accessibility | grep -i 'bound services' | head -1 | tr -d '\r')" >> "$OUT/recent-apps.txt"
 adb shell monkey -p "$first_app" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 6
 adb shell monkey -p "$second_app" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 6
 adb shell settings get secure enabled_accessibility_services >> "$OUT/recent-apps.txt"
